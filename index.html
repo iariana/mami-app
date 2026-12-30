@@ -2,45 +2,57 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mamis Tagesfreude</title>
-<meta name="claude:search" content="Eine persönliche Tages-App in Blautönen, deren Farben und gezeichnete Berglandschaft mit der Tageszeit wechseln: hellblauer Morgen, blauer Mittag, Abendrot und dunkle Nacht. Jeden Tag schlägt sie drei kleine Wohlfühl-Erinnerungen zum Abhaken vor und zeigt ein süsses gezeichnetes Tier, einen Fun Fact und einen aufmunternden Spruch. Ein Herz-Knopf zeigt liebe Botschaften. Ähnlich wie ein Startbildschirm oder eine Achtsamkeits-App.">
+<meta name="claude:search" content="Eine persönliche Tages-App in Blautönen mit vier Bereichen: Heute, Tierli, Spiel und Pause. Farben und gezeichnete Berglandschaft wechseln mit Tageszeit und Jahreszeit. Jeden Tag gibt es drei Wohlfühl-Erinnerungen zum Abhaken, einen Spruch, einen Fun Fact und ein neues gezeichnetes Tier für das Sammelalbum mit 25 Tieren. Dazu ein Tier-Memory als Minispiel, eine geführte Atempause und Sternli als Belohnung. Ähnlich wie eine Achtsamkeits-App oder ein Startbildschirm.">
+<meta name="theme-color" content="#4aa6f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tagesfreude">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#d4ebff;--card:#fff;--ink:#0b2340;--muted:#4a6284;--deep:#1a5fb4;--field:#eaf4ff;--line:#c4dcf5}
+:root{color-scheme:light;--bg:#cfe7ff;--card:#fff;--ink:#0b2340;--muted:#4a6284;--deep:#1a5fb4;--field:#eaf4ff;--line:#c4dcf5}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2{font-weight:900;line-height:1.05;margin:0}
-h2{font-size:clamp(26px,3.4vw,36px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.4vw,34px)}
+h3{font-size:22px}
 p{margin:0}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--deep);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--deep);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;text-decoration:none}
 .btn.soft{background:var(--field);color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--field);color:var(--deep);font-weight:800;border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.pill svg{color:#f5b700}
+.sub{color:var(--muted);margin-top:6px}
+.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 
 /* Begrüssung */
 .hero{color:var(--hink);background:linear-gradient(var(--htop),var(--hbot) 85%)}
-.hero .txt{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,60px) max(5vw,16px) 0;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
-.hero .date{font-weight:800;font-size:17px;opacity:.88;margin-bottom:10px}
+.hero .txt{max-width:1240px;margin:0 auto;padding:calc(clamp(28px,5vw,60px) + env(safe-area-inset-top,0px)) max(5vw,16px) 0;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.hero .date{font-weight:800;font-size:17px;opacity:.9;margin-bottom:10px}
 .hero h1{font-size:clamp(36px,5.6vw,52px)}
 .hero .spruch{font-size:clamp(18px,2.2vw,22px);font-weight:600;max-width:36ch;margin-top:14px}
 .hz{position:relative;display:grid;justify-items:start;gap:12px;max-width:340px}
-.hz .btn{background:#fff;color:var(--deep);box-shadow:0 10px 24px -12px #0b234080}
+.hz .btn{background:#fff;color:#1a5fb4;box-shadow:0 10px 24px -12px #0b234080}
 .hz .btn svg{color:#e63973}
 .bubble{background:#fff;color:#0b2340;border-radius:20px 20px 20px 6px;padding:14px 18px;font-weight:700;box-shadow:0 10px 30px -16px #0006}
 .hp{position:absolute;color:#ff5c8d;pointer-events:none;animation:pop 1.5s ease-out forwards}
 @keyframes pop{from{transform:translate(0,0) scale(.5);opacity:1}to{transform:translate(var(--dx),-130px) scale(1.3);opacity:0}}
-@media(prefers-reduced-motion:reduce){.hp{display:none}}
 #scene{display:block;width:100%;height:clamp(200px,32vw,400px);margin-top:-8px}
+.fl{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(560px)}}
 
 /* Inhalt */
-main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px);display:grid;gap:24px}
-.card{background:var(--card);border-radius:26px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -28px #0b234059}
-.sub{color:var(--muted);margin-top:6px}
-#remList{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+main,.page{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,44px) max(5vw,16px);display:grid;gap:22px}
+.page{padding-top:calc(clamp(28px,5vw,56px) + env(safe-area-inset-top,0px))}
+.page h1{font-size:clamp(34px,5vw,46px)}
+.card{background:var(--card);border-radius:26px;padding:clamp(20px,3vw,30px);box-shadow:0 18px 40px -28px #0b234059}
+#remList{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:760px){#remList{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #remList li{background:var(--field);border-radius:20px;padding:18px 20px 10px;display:flex;flex-direction:column;gap:10px}
 #remList b{font-size:15px;font-weight:800;color:var(--deep)}
@@ -51,78 +63,171 @@ main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px);d
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
 .chk input{width:24px;height:24px;accent-color:var(--deep);flex:none}
 .now .chk input{accent-color:#fff}
-.duo{display:grid;gap:24px}
+.duo{display:grid;gap:22px}
 @media(min-width:820px){.duo{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
 .animal{display:grid;gap:18px;align-items:center}
 @media(min-width:520px){.animal{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}}
-.pic{border-radius:22px;background:radial-gradient(circle at 50% 60%,var(--line),var(--field) 70%);aspect-ratio:20/17;display:grid;place-items:center}
+.pic{position:relative;border:0;padding:0;border-radius:22px;background:radial-gradient(circle at 50% 60%,var(--line),var(--field) 70%);aspect-ratio:20/17;display:grid;place-items:center;width:100%;cursor:pointer}
 .pic svg{width:92%;height:auto}
-.animal p{margin:8px 0 16px;font-size:18px}
+.pic.pet svg{animation:wig .6s ease-in-out}
+@keyframes wig{25%{transform:rotate(-6deg) scale(1.05)}60%{transform:rotate(5deg) scale(1.05)}}
+.animal p{margin:8px 0 14px;font-size:18px}
+.badge{display:inline-block;background:#ffd43b;color:#3a2a00;font-weight:800;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:8px}
 .fact{background:var(--deep);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .fact .btn{background:#fff;color:var(--deep)}
 .factTxt{font-size:clamp(19px,2.2vw,23px);font-weight:700;margin:12px 0 18px}
 
-footer{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 48px;color:var(--muted)}
+/* Tierli-Album */
+#album{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+#album button,#album div{border:0;background:var(--card);border-radius:20px;padding:10px 6px 8px;display:grid;justify-items:center;gap:2px;font-weight:800;font-size:14px;text-align:center;line-height:1.2}
+#album button{cursor:pointer}
+#album button[aria-pressed=true]{background:var(--deep);color:#fff}
+#album svg{width:100%;height:auto}
+#album div{color:var(--muted);background:color-mix(in srgb,var(--card) 55%,transparent)}
+#album div svg{filter:brightness(0);opacity:.16}
+
+/* Memory */
+.lv{display:flex;gap:8px;flex-wrap:wrap}
+.lv .btn[aria-pressed=false]{background:var(--field);color:var(--ink)}
+#grid{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));max-width:540px;width:100%;margin:0 auto}
+#grid button{aspect-ratio:1;border:0;border-radius:18px;background:var(--deep);color:#ffffff66;display:grid;place-items:center;padding:4px;cursor:pointer;transition:transform .15s}
+#grid button svg{width:100%;height:auto}
+#grid .open{background:var(--field)}
+#grid .done{background:var(--card);box-shadow:inset 0 0 0 3px #ffd43b;cursor:default}
+#grid button:active{transform:scale(.95)}
+
+/* Atempause */
+.pause{justify-items:center;text-align:center}
+.ring{position:relative;width:min(70vw,280px);aspect-ratio:1;border-radius:50%;background:var(--field);display:grid;place-items:center;margin:8px auto}
+.breath{position:absolute;inset:0;border-radius:50%;background:var(--deep);transform:scale(.55);transition:transform 4s ease-in-out}
+.blabel{position:relative;color:#fff;font:600 26px/1.1 Fredoka,Nunito,sans-serif}
+.steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 24px;color:var(--muted)}
 summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;display:flex;align-items:center}
-.set{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:12px;align-items:end}
+.set{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:12px;align-items:end}
 .set label{display:grid;gap:4px;font-size:14px;font-weight:700}
 .set input{min-height:44px;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);width:100%}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b2340;color:#fff;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px -10px #0008;z-index:9;max-width:calc(100% - 32px);font-weight:700}
+
+/* Leiste unten */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;gap:4px;background:var(--card);padding:8px max(8px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px -18px #0b234066}
+.tabs a{flex:1;max-width:150px;min-height:56px;display:grid;justify-items:center;align-content:center;gap:2px;border-radius:18px;color:var(--muted);font-weight:800;font-size:14px;text-decoration:none}
+.tabs a[aria-current=page]{background:var(--deep);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0b2340;color:#fff;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px -10px #0008;z-index:9;max-width:calc(100% - 32px);font-weight:700;text-align:center}
 [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.hp,.fl{display:none}.pic.pet svg{animation:none}.breath{transition:none}#grid button{transition:none}}
 </style>
 </head>
 <body>
 
-<header class="hero" id="hero">
-  <div class="txt">
-    <div>
-      <p class="date" id="date">Heute</p>
-      <h1 id="greet">Guten Tag, Mami</h1>
-      <p class="spruch" id="spruch"></p>
-    </div>
-    <div class="hz" id="hz">
-      <button class="btn" id="herzBtn" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.7 4.5c2.2 0 3.9 1.2 5.3 3 1.4-1.8 3.1-3 5.3-3 3.8 0 5.8 4.1 4.3 7.4C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>Herzli für dich</button>
-      <p class="bubble" id="bubble" hidden></p>
-    </div>
-  </div>
-  <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Gezeichnete Berglandschaft mit See, Tannen und einem kleinen Chalet"></svg>
-</header>
-
-<main>
-  <section class="card">
-    <h2>Kleine Erinnerungen für heute</h2>
-    <p class="sub">Jeden Tag kommen drei neue – einfach abhaken, wenn du sie dir gegönnt hast.</p>
-    <ul id="remList"></ul>
-  </section>
-
-  <div class="duo">
-    <section class="card animal">
-      <div class="pic" id="aPic"></div>
+<section data-view="heute">
+  <header class="hero" id="hero">
+    <div class="txt">
       <div>
-        <h2 id="aName">Tierli des Tages</h2>
-        <p id="aLine"></p>
-        <button class="btn soft" id="aNext" type="button">Noch ein Tierli</button>
+        <p class="date" id="date">Heute</p>
+        <h1 id="greet">Guten Tag, Mami</h1>
+        <p class="spruch" id="spruch"></p>
       </div>
-    </section>
-    <section class="card fact">
-      <h2>Wusstest du?</h2>
-      <p class="factTxt" id="fact"></p>
-      <button class="btn" id="fNext" type="button">Noch ein Fun Fact</button>
-    </section>
-  </div>
-</main>
+      <div class="hz" id="hz">
+        <button class="btn" id="herzBtn" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.7 4.5c2.2 0 3.9 1.2 5.3 3 1.4-1.8 3.1-3 5.3-3 3.8 0 5.8 4.1 4.3 7.4C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>Herzli für dich</button>
+        <p class="bubble" id="bubble" hidden></p>
+      </div>
+    </div>
+    <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Gezeichnete Berglandschaft mit See, Tannen und einem kleinen Chalet"></svg>
+  </header>
 
-<footer>
-  <details>
-    <summary>Einstellungen</summary>
-    <form class="set" id="setForm">
-      <label>So heisst du hier<input type="text" id="s_name"></label>
-      <label>Gruss unter den Herzli-Botschaften<input type="text" id="s_von" placeholder="z. B. dein Name"></label>
-      <div><button class="btn" type="submit">Speichern</button> <span id="saved" hidden>Gespeichert.</span></div>
-    </form>
-  </details>
-  <p style="margin-top:20px">Mit ganz viel Liebe für dich gemacht.</p>
-</footer>
+  <main>
+    <section class="card">
+      <div class="head">
+        <h2>Kleine Erinnerungen für heute</h2>
+        <span class="pill"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg><span id="stars">0 Sternli</span></span>
+      </div>
+      <p class="sub">Jeden Tag kommen drei neue. Für jede kleine Freude gibt es ein Sternli.</p>
+      <ul id="remList"></ul>
+    </section>
+
+    <div class="duo">
+      <section class="card animal">
+        <button class="pic" id="aPic" type="button" aria-label="Tierli streicheln"></button>
+        <div>
+          <span class="badge" id="aNew" hidden>Neu entdeckt</span>
+          <h2 id="aName">Tierli des Tages</h2>
+          <p id="aLine"></p>
+          <a class="btn soft" href="#tierli">Alle Tierli ansehen</a>
+        </div>
+      </section>
+      <section class="card fact">
+        <h2>Wusstest du?</h2>
+        <p class="factTxt" id="fact"></p>
+        <button class="btn" id="fNext" type="button">Noch ein Fun Fact</button>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <details>
+      <summary>Einstellungen</summary>
+      <form class="set" id="setForm">
+        <label>So heisst du hier<input type="text" id="s_name"></label>
+        <label>Gruss unter den Herzli-Botschaften<input type="text" id="s_von" placeholder="z. B. dein Name"></label>
+        <label>Dein Geburtstag, für eine kleine Überraschung<input type="date" id="s_bday"></label>
+        <div><button class="btn" type="submit">Speichern</button> <span id="saved" hidden>Gespeichert.</span></div>
+      </form>
+    </details>
+    <p style="margin-top:16px">Mit ganz viel Liebe für dich gemacht.</p>
+  </footer>
+</section>
+
+<section data-view="tierli" class="page" hidden>
+  <div class="head">
+    <h1>Deine Tierli</h1>
+    <span class="pill" id="aCount">1 von 25 entdeckt</span>
+  </div>
+  <p class="sub" style="margin-top:-10px">Jeden Tag kommt ein neues dazu. Beim Memory kannst du ein Bonus-Tierli gewinnen.</p>
+  <section class="card animal">
+    <button class="pic" id="sPic" type="button" aria-label="Tierli streicheln"></button>
+    <div>
+      <h2 id="sName"></h2>
+      <p id="sLine"></p>
+    </div>
+  </section>
+  <div id="album"></div>
+</section>
+
+<section data-view="spiel" class="page" hidden>
+  <div class="head">
+    <h1>Tierli-Memory</h1>
+    <div class="lv">
+      <button class="btn" type="button" data-lv="6" aria-pressed="true">Gemütlich</button>
+      <button class="btn" type="button" data-lv="10" aria-pressed="false">Knifflig</button>
+    </div>
+  </div>
+  <div class="head" style="margin-top:-6px">
+    <p><b id="moves">0 Züge</b> <span class="sub" id="best"></span></p>
+    <button class="btn soft" id="newGame" type="button">Neu mischen</button>
+  </div>
+  <div id="grid"></div>
+  <p class="sub" style="text-align:center">Finde immer zwei gleiche Tierli.</p>
+</section>
+
+<section data-view="pause" class="page pause" hidden>
+  <h1>Atempause</h1>
+  <p class="sub" style="margin-top:-10px;max-width:40ch">Eine Minute nur für dich. Atme mit dem Kreis: Er wird gross beim Einatmen und klein beim Ausatmen.</p>
+  <div class="ring"><div class="breath" id="breath"></div><span class="blabel" id="bLabel">Bereit?</span></div>
+  <p id="bRound" class="sub">Fünf ruhige Atemzüge</p>
+  <button class="btn" id="bBtn" type="button">Atempause starten</button>
+  <section class="card" style="max-width:560px;text-align:left">
+    <h3>Gedanke für die Pause</h3>
+    <p id="bThought" style="margin-top:8px;font-size:18px"></p>
+  </section>
+</section>
+
+<nav class="tabs" aria-label="Bereiche">
+  <a href="#heute"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Heute</a>
+  <a href="#tierli"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><ellipse cx="6" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.6" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10.5" rx="2.2" ry="2.8"/><path d="M12.2 11.5c3 0 5.6 3.3 5.6 5.8 0 2-1.6 2.7-3 2.7-1 0-1.6-.5-2.6-.5s-1.6.5-2.6.5c-1.4 0-3-.7-3-2.7 0-2.5 2.6-5.8 5.6-5.8z"/></svg>Tierli</a>
+  <a href="#spiel"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="6" width="11" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="10" y="3.5" width="11" height="14" rx="2.5" fill="currentColor"/></svg>Spiel</a>
+  <a href="#pause"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19c0-8.5 5-13.5 14.5-14.5C19.5 14 14 19 5 19z" fill="currentColor"/><path d="M4 20.5l8-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Pause</a>
+</nav>
 
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -130,10 +235,13 @@ summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;display:
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={get(k,d){try{const v=localStorage.getItem('mami.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mami.'+k,JSON.stringify(v))}catch(e){}}};
+const S={get(k,d){try{const v=localStorage.getItem('mami.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mami.'+k,JSON.stringify(v));return true}catch(e){return false}}};
+const canSave=S.set('ok',1);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parseYmd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const two=f=>f(-1)+f(1);
+const rnd=n=>Math.floor(Math.random()*n);
 const HEART='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.7 4.5c2.2 0 3.9 1.2 5.3 3 1.4-1.8 3.1-3 5.3-3 3.8 0 5.8 4.1 4.3 7.4C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
 
 const SPRUECHE=[
@@ -150,7 +258,28 @@ const SPRUECHE=[
 'Du bist stärker, als du denkst, und lieber, als du weisst.',
 'Gönn dir heute eine Pause ohne schlechtes Gewissen.',
 'Jeder Tag mit dir ist ein Geschenk.',
-'Die schönsten Momente sind oft die ganz gewöhnlichen.'];
+'Die schönsten Momente sind oft die ganz gewöhnlichen.',
+'Heute muss nichts perfekt sein. Gut genug ist wunderbar.',
+'Dein Lachen ist die schönste Melodie im Haus.',
+'Du darfst heute auch einmal Nein sagen.',
+'Irgendwo denkt gerade jemand an dich und lächelt.',
+'Was du mit Liebe machst, wird immer gut.',
+'Heute ist ein guter Tag für deine Lieblingstasse.',
+'Du bist das Zuhause für so viele Herzen.',
+'Auch ein grauer Tag hat seine hellblauen Momente.',
+'Sei heute so lieb zu dir, wie du es zu allen anderen bist.',
+'Manchmal ist das Mutigste, sich Zeit zu nehmen.',
+'Du hast heute schon gewonnen: Du bist du.',
+'Ein Blick in den Himmel – und alles wird ein bisschen leichter.',
+'Was heute nicht geht, darf bis morgen warten.',
+'Dein Herz ist so gross wie die Berge.',
+'Freu dich auf etwas Kleines. Es wartet schon auf dich.',
+'Du bist wichtig. Nicht für das, was du tust, sondern weil es dich gibt.',
+'Heute ein Kompliment an dich selbst: Das hast du gut gemacht.',
+'Die Sonne scheint auch hinter den Wolken – und für dich besonders.',
+'Nimm dir, was dir guttut. Du hast es verdient.',
+'Ein ruhiger Moment ist auch ein schöner Moment.',
+'Du bist genau richtig, so wie du bist.'];
 
 const HERZ=[
 'Danke für alles, was du jeden Tag für uns machst.',
@@ -164,23 +293,41 @@ const HERZ=[
 'Wenn du lachst, ist der ganze Tag besser.',
 'Heute verdienst du etwas Feines. Und morgen auch.',
 'Du bist mein Lieblingsmensch.',
-'Hab dich gern – grösser als die Alpen.'];
+'Hab dich gern – grösser als die Alpen.',
+'Bei dir ist es immer am schönsten.',
+'Du warst immer für mich da. Jetzt bin ich es für dich.',
+'Niemand kocht so gut wie du. Niemand.',
+'Dein Rat ist immer noch der beste.',
+'Ich habe dich lieb bis zum Mond und wieder zurück.',
+'Du machst aus jedem Haus ein Zuhause.',
+'Danke, dass du immer an mich glaubst.',
+'Du bist mein sicherer Hafen.',
+'Schön, dass es dich gibt.',
+'Ein Küssli auf die Wange, nur für dich.',
+'Du bist tausendmal toller, als du denkst.',
+'Mit dir ist alles ein bisschen leichter.'];
 
 const FACTS=[
 'Seeotter halten sich beim Schlafen oft an den Pfoten, damit sie nicht voneinander wegtreiben.',
+'In Umfragen ist Blau weltweit die beliebteste Lieblingsfarbe.',
 'Ein Oktopus hat drei Herzen und blaues Blut.',
 'Botanisch gesehen sind Bananen Beeren – Erdbeeren hingegen nicht.',
+'Der Himmel ist blau, weil die Luft das blaue Licht der Sonne am stärksten streut.',
 'Schmetterlinge schmecken mit ihren Füssen.',
 'Honig ist bei richtiger Lagerung praktisch unbegrenzt haltbar.',
 'Kühe haben feste Freundinnen in der Herde und sind entspannter, wenn diese in der Nähe sind.',
 'Die Milchschokolade wurde 1875 in Vevey erfunden – von Daniel Peter.',
+'Giraffen haben genauso viele Halswirbel wie wir Menschen: sieben.',
 'Der Gotthard-Basistunnel ist mit rund 57 Kilometern der längste Eisenbahntunnel der Welt.',
+'Delfine rufen einander mit einem eigenen Pfiff – fast wie mit einem Namen.',
 'Der Bahnhof Jungfraujoch liegt auf 3454 Metern – kein Bahnhof in Europa liegt höher.',
 'Kolibris können sogar rückwärts fliegen.',
 'Ein Tag auf der Venus dauert länger als ein ganzes Venus-Jahr.',
+'Blauwale sind die grössten Tiere, die je auf der Erde gelebt haben.',
 'Ein Igel hat etwa 5000 bis 7000 Stacheln.',
 'Wombats machen würfelförmige Häufchen.',
 'Eselspinguin-Männchen schenken ihrer Liebsten schöne Kieselsteine für das Nest.',
+'Pinguine haben Knie – sie sind nur unter den Federn versteckt.',
 'Koalas haben Fingerabdrücke, die unseren zum Verwechseln ähnlich sind.',
 'Ratten kichern im Ultraschallbereich, wenn man sie kitzelt.',
 'Flamingos sind rosa, weil sie Krebschen und Algen mit rötlichem Farbstoff fressen.',
@@ -192,10 +339,35 @@ const FACTS=[
 'Der Eiffelturm ist im Sommer ein paar Zentimeter höher, weil sich das Eisen in der Wärme ausdehnt.',
 'Elefanten erkennen sich selbst im Spiegel.',
 'Der Neuenburgersee ist der grösste See, der ganz in der Schweiz liegt.',
-'Die Schweiz hat vier Landessprachen: Deutsch, Französisch, Italienisch und Rätoromanisch.',
 'Faultiere können unter Wasser bis zu 40 Minuten lang die Luft anhalten.',
 'Hunde erkennen an unserem Gesichtsausdruck, ob wir fröhlich oder wütend sind.',
-'Lächeln steckt an: Wer ein Lächeln sieht, lächelt oft ganz unbewusst zurück.'];
+'Lächeln steckt an: Wer ein Lächeln sieht, lächelt oft ganz unbewusst zurück.',
+'Das Matterhorn ist 4478 Meter hoch.',
+'In der Schweiz gibt es über 1500 Seen.',
+'Der Rheinfall bei Schaffhausen gehört zu den grössten Wasserfällen Europas.',
+'In der Schweiz isst jede Person im Schnitt rund 10 Kilo Schokolade pro Jahr.',
+'Pandas verbringen bis zu 14 Stunden am Tag mit Fressen.',
+'Katzen schlafen etwa 12 bis 16 Stunden am Tag.',
+'Seeotter haben unter dem Arm eine Hautfalte, in der sie ihren Lieblingsstein aufbewahren.',
+'Elefanten sind zu schwer zum Springen – sie können es wirklich nicht.',
+'Ein Regenbogen ist eigentlich ein ganzer Kreis. Vom Boden aus sehen wir nur den oberen Teil.',
+'Junge Sonnenblumen drehen sich im Lauf des Tages mit der Sonne.',
+'Der Duft von Regen auf trockener Erde hat einen eigenen Namen: Petrichor.',
+'Bei einer Umarmung schüttet der Körper das Bindungshormon Oxytocin aus.',
+'Pferde können im Stehen schlafen.',
+'Alpakas summen leise, wenn sie zufrieden oder neugierig sind.',
+'Schwäne bleiben oft ein Leben lang mit demselben Partner zusammen.',
+'Die Punkte eines Marienkäfers verraten nicht sein Alter, sondern seine Art.',
+'Der Mond entfernt sich jedes Jahr etwa 3,8 Zentimeter von der Erde.',
+'Der Saturn ist so leicht, dass er in einer riesigen Badewanne schwimmen würde.',
+'Murmeltiere warnen einander mit einem lauten Pfiff vor Gefahr.',
+'Glühwürmchen sind keine Würmer, sondern Käfer.',
+'Rüebli waren früher meist violett oder gelb – orange wurden sie erst später gezüchtet.',
+'Äpfel schwimmen im Wasser, weil sie zu etwa einem Viertel aus Luft bestehen.',
+'Seesterne haben kein Gehirn.',
+'Kängurus können nicht rückwärts hüpfen.',
+'Eisbären haben unter ihrem hellen Fell schwarze Haut.',
+'Das Herz eines Kolibris schlägt über 1000 Mal pro Minute.'];
 
 const REM=[
 {label:'Am Morgen',list:[
@@ -205,7 +377,17 @@ const REM=[
 'Öffne das Fenster und atme dreimal tief durch.',
 'Zieh heute etwas an, in dem du dich richtig wohlfühlst.',
 'Sag dir im Spiegel: Ich bin gut, so wie ich bin.',
-'Iss zum Zmorge etwas, das dir richtig schmeckt.']},
+'Iss zum Zmorge etwas, das dir richtig schmeckt.',
+'Lächle dich im Spiegel an – du hast es verdient.',
+'Bleib noch fünf Minuten liegen und kuschle dich ein.',
+'Stell dir dein Lieblingslied an, bevor der Tag losgeht.',
+'Schau kurz in den Himmel: Wie sieht er heute aus?',
+'Überleg dir eine Sache, auf die du dich heute freust.',
+'Creme dir die Hände ein und nimm dir dafür Zeit.',
+'Trag heute deinen Lieblingsduft.',
+'Setz dich fürs Zmorge hin – nicht im Stehen.',
+'Zieh heute etwas Blaues an.',
+'Mach heute alles eine Spur langsamer.']},
 {label:'Am Nachmittag',list:[
 'Nimm dir heute ein paar Minuten nur für dich selbst.',
 'Geh zehn Minuten an die frische Luft.',
@@ -214,7 +396,18 @@ const REM=[
 'Hör dein Lieblingslied und sing ruhig mit.',
 'Leg die Füsse hoch und mach fünf Minuten gar nichts.',
 'Schick jemandem eine liebe Nachricht.',
-'Trink einen Tee und schau einfach eine Weile aus dem Fenster.']},
+'Trink einen Tee und schau einfach eine Weile aus dem Fenster.',
+'Roll die Schultern ein paar Mal nach hinten und lass sie fallen.',
+'Kauf dir einen kleinen Blumenstrauss.',
+'Setz dich fünf Minuten in die Sonne oder ans Fenster.',
+'Mach ein Foto von etwas, das dir heute gefällt.',
+'Iss ein Stück Obst und geniess jeden Bissen.',
+'Mach die Atempause hier in der App.',
+'Blättere in einem alten Fotoalbum.',
+'Tanz einmal durch die Küche.',
+'Schreib dir einen schönen Gedanken auf einen Zettel.',
+'Trink ein grosses Glas Wasser.',
+'Sag zu etwas Nein, das dir heute zu viel ist.']},
 {label:'Am Abend',list:[
 'Denk an drei schöne Dinge, die heute passiert sind.',
 'Mach es dir gemütlich – mit Decke und Tee.',
@@ -222,90 +415,149 @@ const REM=[
 'Lies ein paar Seiten in einem Buch, das dir gefällt.',
 'Sei stolz auf alles, was du heute geschafft hast.',
 'Gönn dir ein warmes Fussbad.',
-'Geh heute etwas früher schlafen – du hast es verdient.']}];
+'Geh heute etwas früher schlafen – du hast es verdient.',
+'Zünde eine Kerze an und schau ihr eine Weile zu.',
+'Schau dir die Sterne oder den Mond an.',
+'Hör ruhige Musik und schliess die Augen.',
+'Creme dir das Gesicht ganz in Ruhe ein.',
+'Lass die Arbeit für heute Arbeit sein.',
+'Koch dir etwas, das du wirklich gern hast.',
+'Nimm ein warmes Bad oder eine lange Dusche.',
+'Verzeih dir alles, was heute nicht geklappt hat.',
+'Freu dich auf etwas, das morgen kommt.',
+'Sag jemandem Gute Nacht, den du lieb hast.',
+'Leg dir für morgen etwas Schönes zurecht.']}];
+
+const THOUGHTS=[
+'Du musst gerade nirgends sein ausser hier.',
+'Mit jedem Ausatmen darf etwas Schweres gehen.',
+'Deine Schultern dürfen jetzt ganz weich werden.',
+'Stell dir vor, du sitzt an einem stillen blauen See.',
+'Es ist genug für heute. Du bist genug.',
+'Lass die Gedanken wie Wolken vorbeiziehen.',
+'Dein Atem ist immer da – ruhig und zuverlässig.'];
 
 /* ---------- gezeichnete Tierli ---------- */
+const INK='#2b1d15',SH='<ellipse cx="100" cy="160" rx="64" ry="7" fill="#000" opacity=".12"/>';
+function critter(o){
+ const c=o.c,b=o.b||c,ec=o.ec||c,ei=o.ei||b,ex=o.ex||16,ey=o.ey||72,ny=o.ny||86,er=o.er||15;
+ const EARS={
+  cat:s=>`<path d="M${100+s*38} 60L${100+s*34} 16L${100+s*2} 44Z" fill="${ec}"/><path d="M${100+s*30} 50L${100+s*28} 28L${100+s*12} 44Z" fill="${ei}"/>`,
+  round:s=>`<circle cx="${100+s*32}" cy="42" r="${er}" fill="${ec}"/><circle cx="${100+s*32}" cy="42" r="${er*.55}" fill="${ei}"/>`,
+  big:s=>`<circle cx="${100+s*44}" cy="${o.eary||48}" r="${o.er||23}" fill="${ec}"/><circle cx="${100+s*44}" cy="${o.eary||48}" r="${(o.er||23)*.6}" fill="${ei}"/>`,
+  long:s=>`<ellipse cx="${100+s*18}" cy="40" rx="11" ry="34" transform="rotate(${s*11} ${100+s*18} 40)" fill="${ec}"/><ellipse cx="${100+s*18}" cy="42" rx="5" ry="25" transform="rotate(${s*11} ${100+s*18} 42)" fill="${ei}"/>`,
+  side:s=>`<ellipse cx="${100+s*46}" cy="62" rx="20" ry="11" transform="rotate(${-s*18} ${100+s*46} 62)" fill="${ec}"/><ellipse cx="${100+s*46}" cy="62" rx="12" ry="6" transform="rotate(${-s*18} ${100+s*46} 62)" fill="${ei}"/>`,
+  tuft:s=>`<path d="M${100+s*36} 54L${100+s*34} 18L${100+s*12} 40Z" fill="${ec}"/>`,
+  huge:s=>`<ellipse cx="${100+s*48}" cy="74" rx="26" ry="34" fill="${ec}"/><ellipse cx="${100+s*48}" cy="76" rx="16" ry="24" fill="${ei}"/>`};
+ const ears=EARS[o.ear]?two(EARS[o.ear]):'';
+ const flop=o.ear==='flop'?two(s=>`<ellipse cx="${100+s*38}" cy="80" rx="14" ry="30" transform="rotate(${-s*18} ${100+s*38} 80)" fill="${ei}"/>`):'';
+ const eyes=o.eye===0?'':o.eye==='happy'?two(s=>`<path d="M${100+s*ex-8} ${ey+2}q8-9 16 0" stroke="${INK}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`):
+  o.eye==='white'?two(s=>`<circle cx="${100+s*ex}" cy="${ey}" r="5.5" fill="#fff"/><circle cx="${100+s*ex}" cy="${ey}" r="2.8" fill="${INK}"/>`):
+  two(s=>`<circle cx="${100+s*ex}" cy="${ey}" r="5.5" fill="${INK}"/><circle cx="${100+s*ex+1.6}" cy="${ey-1.6}" r="1.8" fill="#fff"/>`);
+ const smile=`<path d="M100 ${ny+6}q-4 7-10 4M100 ${ny+6}q4 7 10 4" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ const NOSE={
+  tri:`<path d="M95 ${ny}h10l-5 6z" fill="#e56b7d"/>`+smile,
+  oval:`<ellipse cx="100" cy="${ny+1}" rx="8" ry="6" fill="${INK}"/>`+smile,
+  big:`<ellipse cx="100" cy="${ny+3}" rx="10" ry="14" fill="#3a3340"/>`,
+  beak:`<path d="M91 ${ny}h18l-9 13z" fill="#ff9d2b"/>`,
+  snout:`<ellipse cx="100" cy="${ny+4}" rx="16" ry="11" fill="${o.d}"/>`+two(s=>`<ellipse cx="${100+s*6}" cy="${ny+4}" rx="2.5" ry="4" fill="#c9607a"/>`)+`<path d="M92 ${ny+19}q8 6 16 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  nostrils:two(s=>`<ellipse cx="${100+s*8}" cy="${ny+8}" rx="3.2" ry="4.6" fill="${o.nc||'#b9727c'}"/>`)};
+ const mr=o.mr||[22,15];
+ return SH+(o.pre||'')+
+ `<ellipse cx="100" cy="128" rx="46" ry="32" fill="${o.bc||c}"/>`+
+ (o.belly===0?'':`<ellipse cx="100" cy="136" rx="26" ry="20" fill="${b}"/>`)+(o.bodyx||'')+ears+
+ `<circle cx="100" cy="74" r="40" fill="${c}"/><ellipse cx="86" cy="54" rx="16" ry="9" fill="#fff" opacity=".2"/>`+(o.mid||'')+
+ (o.muz===0?'':`<ellipse cx="100" cy="94" rx="${mr[0]}" ry="${mr[1]}" fill="${b}"/>`)+eyes+(NOSE[o.nose]||'')+
+ (o.cheek===0?'':two(s=>`<circle cx="${100+s*28}" cy="90" r="7" fill="#f78ca0" opacity=".5"/>`))+
+ (o.wh?two(s=>`<path d="M${100+s*38} 88h${s*22}M${100+s*38} 94l${s*20} 5" stroke="${INK}" stroke-width="2" stroke-linecap="round" opacity=".5"/>`):'')+flop+
+ two(s=>`<ellipse cx="${100+s*18}" cy="156" rx="13" ry="7" fill="${o.f||b}"/>`)+(o.post||'');
+}
 function spikes(){let d='M28 150';const cx=92,cy=124,rx=64,ry=54,n=22;for(let i=0;i<=n;i++){const a=Math.PI+Math.PI*i/n,r=i%2?1.17:1;d+=` L${(cx+Math.cos(a)*rx*r).toFixed(1)} ${(cy+Math.sin(a)*ry*r).toFixed(1)}`}return d+' L156 150Z'}
-const SH='<ellipse cx="100" cy="160" rx="64" ry="7" fill="#000" opacity=".12"/>';
-const ANIMALS=[
-{name:'Kater Moritz',line:'Moritz findet, ein Nickerchen am Nachmittag ist kein Luxus, sondern Pflicht.',svg:SH+`
-<path d="M146 138c26-4 34-30 24-52-3-7-11-5-10 2 6 18 0 34-18 38z" fill="#e0862f"/>
-<ellipse cx="100" cy="124" rx="50" ry="36" fill="#f4a24c"/>
-<ellipse cx="100" cy="134" rx="28" ry="22" fill="#fde3c2"/>
-<path d="M62 60 66 18 98 44zM138 60 134 18 102 44z" fill="#f4a24c"/>
-<path d="M70 50 72 30 88 44zM130 50 128 30 112 44z" fill="#f7a8b8"/>
-<circle cx="100" cy="76" r="42" fill="#f4a24c"/>
-<ellipse cx="84" cy="56" rx="18" ry="10" fill="#fff" opacity=".22"/>
-<path d="M88 38q12 8 24 0M84 46q16 10 32 0" stroke="#d9772a" stroke-width="4" fill="none" stroke-linecap="round"/>
-<ellipse cx="100" cy="94" rx="22" ry="15" fill="#fde3c2"/>
-<path d="M76 74q8-9 16 0M108 74q8-9 16 0" stroke="#3a2418" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-<path d="M95 86h10l-5 6z" fill="#e56b7d"/>
-<path d="M100 92q-4 7-10 4M100 92q4 7 10 4" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/>
-<circle cx="72" cy="90" r="7" fill="#f78ca0" opacity=".55"/><circle cx="128" cy="90" r="7" fill="#f78ca0" opacity=".55"/>
-<path d="M62 88H40M62 94l-20 5M138 88h22M138 94l20 5" stroke="#3a2418" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-<ellipse cx="82" cy="155" rx="13" ry="8" fill="#fde3c2"/><ellipse cx="118" cy="155" rx="13" ry="8" fill="#fde3c2"/>`},
-{name:'Hündli Bello',line:'Bello freut sich riesig, dass es dich gibt. Wie jeden Tag.',svg:SH+`
-<path d="M144 124q20-12 14-32" stroke="#e7c08e" stroke-width="11" fill="none" stroke-linecap="round"/>
-<ellipse cx="100" cy="126" rx="48" ry="34" fill="#e7c08e"/>
-<ellipse cx="100" cy="136" rx="26" ry="20" fill="#fbecd6"/>
-<circle cx="100" cy="74" r="40" fill="#e7c08e"/>
-<ellipse cx="86" cy="54" rx="16" ry="9" fill="#fff" opacity=".22"/>
-<ellipse cx="118" cy="62" rx="14" ry="12" fill="#c99a63"/>
-<ellipse cx="62" cy="80" rx="14" ry="30" transform="rotate(18 62 80)" fill="#8a5a3b"/>
-<ellipse cx="138" cy="80" rx="14" ry="30" transform="rotate(-18 138 80)" fill="#8a5a3b"/>
-<ellipse cx="100" cy="94" rx="22" ry="16" fill="#fbecd6"/>
-<circle cx="84" cy="66" r="6" fill="#2b1d15"/><circle cx="116" cy="66" r="6" fill="#2b1d15"/>
-<circle cx="86" cy="64" r="2" fill="#fff"/><circle cx="118" cy="64" r="2" fill="#fff"/>
-<ellipse cx="100" cy="86" rx="8" ry="6" fill="#2b1d15"/>
-<path d="M94 101h12q0 13-6 13t-6-13z" fill="#f2789a"/>
-<path d="M100 92v6M100 98q-6 6-12 2M100 98q6 6 12 2" stroke="#2b1d15" stroke-width="3" fill="none" stroke-linecap="round"/>
-<ellipse cx="82" cy="155" rx="13" ry="8" fill="#fbecd6"/><ellipse cx="118" cy="155" rx="13" ry="8" fill="#fbecd6"/>`},
-{name:'Häsli Flocke',line:'Flocke hat dir das allerschönste Rüebli aufgehoben.',svg:SH+`
-<ellipse cx="100" cy="128" rx="46" ry="32" fill="#efe9f3"/>
-<circle cx="146" cy="136" r="11" fill="#fff"/>
-<ellipse cx="82" cy="42" rx="11" ry="34" transform="rotate(-10 82 42)" fill="#efe9f3"/>
-<ellipse cx="82" cy="44" rx="5" ry="25" transform="rotate(-10 82 44)" fill="#f7b5c6"/>
-<ellipse cx="118" cy="42" rx="11" ry="34" transform="rotate(12 118 42)" fill="#efe9f3"/>
-<ellipse cx="118" cy="44" rx="5" ry="25" transform="rotate(12 118 44)" fill="#f7b5c6"/>
-<circle cx="100" cy="88" r="36" fill="#efe9f3"/>
-<ellipse cx="88" cy="70" rx="14" ry="8" fill="#fff" opacity=".6"/>
-<circle cx="86" cy="86" r="5.5" fill="#2b2233"/><circle cx="114" cy="86" r="5.5" fill="#2b2233"/>
-<circle cx="88" cy="84" r="1.8" fill="#fff"/><circle cx="116" cy="84" r="1.8" fill="#fff"/>
-<path d="M96 97h8l-4 4z" fill="#f28aa5"/>
-<path d="M100 101q-4 5-8 2M100 101q4 5 8 2" stroke="#2b2233" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-<circle cx="76" cy="98" r="6" fill="#f7a8b8" opacity=".6"/><circle cx="124" cy="98" r="6" fill="#f7a8b8" opacity=".6"/>
-<path d="M112 152 146 118 154 126z" fill="#ff8c2b"/>
-<path d="M148 116l10-10M151 121l12-4M146 113l2-13" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>
-<ellipse cx="84" cy="154" rx="12" ry="7" fill="#fff"/><ellipse cx="118" cy="150" rx="12" ry="7" fill="#fff"/>`},
-{name:'Igel Stupsi',line:'Stupsi bringt dir einen Apfel und eine ganz vorsichtige Umarmung.',svg:SH+`
-<ellipse cx="100" cy="140" rx="58" ry="16" fill="#c79a6e"/>
-<path d="${spikes()}" fill="#7a5232"/>
-<ellipse cx="86" cy="110" rx="42" ry="28" fill="#9a6a43" opacity=".55"/>
-<circle cx="80" cy="60" r="13" fill="#e5383b"/>
-<ellipse cx="76" cy="55" rx="4" ry="3" fill="#fff" opacity=".5"/>
-<path d="M80 47v-7" stroke="#5a3a20" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="88" cy="41" rx="7" ry="4" transform="rotate(-25 88 41)" fill="#4caf50"/>
-<circle cx="142" cy="100" r="8" fill="#e8c095"/>
-<path d="M134 102Q176 106 186 126Q178 146 136 146Z" fill="#f3d6b0"/>
-<circle cx="186" cy="125" r="6" fill="#2b1d15"/>
-<circle cx="160" cy="116" r="4.5" fill="#2b1d15"/><circle cx="161.5" cy="114.5" r="1.5" fill="#fff"/>
-<circle cx="164" cy="131" r="5" fill="#f78ca0" opacity=".6"/>
-<path d="M176 136q-5 4-10 1" stroke="#2b1d15" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-<ellipse cx="72" cy="155" rx="12" ry="6" fill="#6b4428"/><ellipse cx="128" cy="155" rx="12" ry="6" fill="#6b4428"/>`},
-{name:'Entli Pipa',line:'Pipa sagt: Kopf hoch und Füsse ins warme Wasser.',svg:SH+`
-<path d="M140 114q22-8 18-28q-10 12-26 14z" fill="#f5c400"/>
-<ellipse cx="98" cy="124" rx="50" ry="36" fill="#ffd43b"/>
-<path d="M78 118q20 28 52 4q-26 6-52-4z" fill="#f5b700"/>
-<circle cx="88" cy="74" r="32" fill="#ffd43b"/>
-<ellipse cx="80" cy="58" rx="12" ry="7" fill="#fff" opacity=".35"/>
-<path d="M86 44q2-14 12-10q-7 2-5 11z" fill="#ffd43b"/>
-<circle cx="76" cy="70" r="5" fill="#2b1d15"/><circle cx="77.5" cy="68.5" r="1.7" fill="#fff"/>
-<path d="M46 82q8-11 24-5q-6 13-24 5z" fill="#ff8c2b"/>
-<circle cx="88" cy="88" r="6" fill="#f78ca0" opacity=".5"/>
-<ellipse cx="84" cy="157" rx="13" ry="5" fill="#ff8c2b"/><ellipse cx="114" cy="157" rx="13" ry="5" fill="#ff8c2b"/>`}
-];
+const catTail=c=>`<path d="M146 138c26-4 34-30 24-52-3-7-11-5-10 2 6 18 0 34-18 38z" fill="${c}"/>`;
+const wings=c=>two(s=>`<ellipse cx="${100+s*46}" cy="124" rx="9" ry="22" transform="rotate(${-s*18} ${100+s*46} 124)" fill="${c}"/>`);
+const dots=(a,c)=>`<g fill="${c}">`+a.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')+'</g>';
+const stripe=d=>`<path d="${d}" stroke="#3a2418" stroke-width="5" stroke-linecap="round" fill="none"/>`;
 
-/* ---------- Farbwelt je nach Tageszeit: Blau als Grundton ---------- */
+const ANIMALS=[
+{id:'nanuk',name:'Eisbär Nanuk',line:'Nanuk hat seinen blauen Schal extra für dich angezogen.',c:'#f4f7fb',b:'#ffffff',ear:'round',ei:'#dfe7f2',nose:'oval',
+ post:'<path d="M64 106q36 16 72 0l2 10q-38 16-76 0z" fill="#2c64c9"/><path d="M116 116l12 24-13 4-9-24z" fill="#1f4fa8"/>'},
+{id:'lotti',name:'Kuh Lotti',line:'Lotti läutet ihre Glocke: Zeit für eine Pause auf der Alp.',c:'#ffffff',b:'#f7c4c9',ear:'side',ei:'#f7c4c9',belly:0,nose:'nostrils',mr:[27,17],f:'#5b4a43',
+ pre:two(s=>`<path d="M${100+s*20} 44q${s*4} -22 ${s*18} -24q${s*2} 14 ${-s*4} 28z" fill="#e9dcc3"/>`),
+ mid:'<path d="M112 36q26 4 27 26q-18 4-30-8z" fill="#2b2b33"/>',
+ bodyx:'<path d="M60 124q14-14 28-4q2 16-14 22q-12-4-14-18z" fill="#2b2b33"/>',
+ post:'<path d="M68 106q32 14 64 0v9q-32 14-64 0z" fill="#d3352f"/><path d="M90 114h20l3 16h-26z" fill="#f2c230"/><circle cx="100" cy="132" r="3.5" fill="#a87b12"/>'},
+{id:'momo',name:'Panda Momo',line:'Momo teilt heute seinen Bambus mit dir. Das macht er sonst nie.',c:'#ffffff',b:'#ffffff',ear:'round',ec:'#2b2b33',ei:'#2b2b33',eye:'white',nose:'oval',f:'#2b2b33',
+ mid:two(s=>`<ellipse cx="${100+s*17}" cy="72" rx="11" ry="13" transform="rotate(${-s*15} ${100+s*17} 72)" fill="#2b2b33"/>`),
+ post:two(s=>`<ellipse cx="${100+s*40}" cy="126" rx="11" ry="18" transform="rotate(${-s*20} ${100+s*40} 126)" fill="#2b2b33"/>`)},
+{id:'fina',name:'Füchsli Fina',line:'Fina ist schlau: Sie weiss längst, dass du die Beste bist.',c:'#f08a3c',b:'#fff5e8',ear:'cat',ei:'#4a2f25',nose:'oval',muz:0,
+ mid:'<path d="M62 82q10 30 38 30t38-30q-16 6-26-6-6 8-12 8t-12-8q-10 12-26 6z" fill="#fff5e8"/>',
+ pre:'<path d="M142 146q40-6 38-46q-2-18-14-22q4 30-28 44z" fill="#e07828"/><path d="M180 100q-2-18-14-22q2 14-2 24z" fill="#fff5e8"/>'},
+{id:'pfiff',name:'Murmeli Pfiff',line:'Pfiff pfeift von der Alp: Hier oben scheint die Sonne für dich.',c:'#a98a67',b:'#e8d5b8',ear:'round',er:10,ei:'#7d6347',nose:'oval',
+ post:'<rect x="95" y="98" width="10" height="9" rx="2" fill="#fff" stroke="#c9b79a"/><path d="M100 98v9" stroke="#c9b79a"/>'},
+{id:'kiki',name:'Koala Kiki',line:'Kiki hält dich ganz fest und lässt heute nicht mehr los.',c:'#a7adb8',b:'#e4e7ec',ear:'big',ei:'#e4e7ec',nose:'big',muz:0},
+{id:'pauli',name:'Pinguin Pauli',line:'Pauli watschelt extra weit, nur um dir Hallo zu sagen.',c:'#2d3a55',b:'#ffffff',muz:0,nose:'beak',f:'#ff9d2b',
+ mid:'<circle cx="86" cy="74" r="19" fill="#fff"/><circle cx="114" cy="74" r="19" fill="#fff"/><ellipse cx="100" cy="90" rx="26" ry="18" fill="#fff"/>',post:wings('#2d3a55')},
+{id:'luna',name:'Katze Luna',line:'Luna schnurrt dir leise zu: Alles wird gut.',c:'#9aa3b5',b:'#eef0f5',ear:'cat',ei:'#f7a8b8',nose:'tri',wh:1,pre:catTail('#7f889b')},
+{id:'moritz',name:'Kater Moritz',line:'Moritz findet, ein Nickerchen am Nachmittag ist kein Luxus, sondern Pflicht.',c:'#f4a24c',b:'#fde3c2',ear:'cat',ei:'#f7a8b8',eye:'happy',nose:'tri',wh:1,pre:catTail('#e0862f'),
+ mid:'<path d="M88 38q12 8 24 0M84 46q16 10 32 0" stroke="#d9772a" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+{id:'bruno',name:'Bärli Bruno',line:'Bruno hat einen Topf Honig und eine Bärenumarmung für dich.',c:'#a8744a',b:'#e9cfae',ear:'round',ei:'#e9cfae',nose:'oval'},
+{id:'emma',name:'Eule Emma',line:'Emma passt heute Nacht auf, dass du nur Schönes träumst.',c:'#9a6b47',b:'#ecd3b0',ear:'tuft',muz:0,nose:'beak',ny:82,ex:17,ey:70,cheek:0,f:'#ff9d2b',
+ mid:two(s=>`<circle cx="${100+s*17}" cy="70" r="17" fill="#ecd3b0"/>`),
+ bodyx:'<path d="M90 130l5 5 5-5 5 5 5-5M92 142l4 4 4-4 4 4 4-4" stroke="#c9a57a" stroke-width="2.5" fill="none" stroke-linecap="round"/>',post:wings('#7f5636')},
+{id:'wolke',name:'Schäfli Wolke',line:'Wolke ist fast so flauschig wie deine Umarmungen.',c:'#f1d9c0',bc:'#fbf7ef',belly:0,ear:'side',ei:'#e8b9a8',nose:'tri',muz:0,f:'#5b4a43',
+ pre:dots([[56,120,16],[60,142,15],[144,120,16],[140,142,15],[100,154,14],[78,152,14],[122,152,14]],'#fbf7ef'),
+ post:dots([[78,44,13],[100,37,15],[122,44,13],[90,50,9],[110,50,9]],'#fbf7ef')},
+{id:'bello',name:'Hündli Bello',line:'Bello freut sich riesig, dass es dich gibt. Wie jeden Tag.',c:'#e7c08e',b:'#fbecd6',ear:'flop',ei:'#8a5a3b',nose:'oval',
+ pre:'<path d="M144 124q20-12 14-32" stroke="#e7c08e" stroke-width="11" fill="none" stroke-linecap="round"/>',
+ mid:'<ellipse cx="118" cy="62" rx="14" ry="12" fill="#c99a63"/>',post:'<path d="M94 101h12q0 13-6 13t-6-13z" fill="#f2789a"/>'},
+{id:'rosa',name:'Säuli Rosa',line:'Rosa bringt Glück – heute ganz besonders dir.',c:'#f8b6c4',belly:0,ear:'cat',ei:'#ef8fa6',muz:0,nose:'snout',d:'#ef8fa6',cheek:0,
+ pre:'<path d="M144 128q14-4 12-14q-2-8-10-4q-4 4 2 8" stroke="#ef8fa6" stroke-width="5" fill="none" stroke-linecap="round"/>'},
+{id:'leo',name:'Löwe Leo',line:'Leo brüllt es in die Welt hinaus: Du bist grossartig!',c:'#f3bd62',b:'#fde9c4',ear:'round',ei:'#c9762c',nose:'oval',
+ pre:Array.from({length:12},(_,i)=>`<circle cx="${(100+Math.cos(i*Math.PI/6)*44).toFixed(0)}" cy="${(74+Math.sin(i*Math.PI/6)*44).toFixed(0)}" r="16" fill="#c9762c"/>`).join('')},
+{id:'mia',name:'Müsli Mia',line:'Mia hat dir das grösste Stück Käse reserviert.',c:'#b9bdc9',b:'#f1f2f6',ear:'big',ei:'#f7b5c6',nose:'tri',wh:1,
+ pre:'<path d="M142 140q34 4 34-22" stroke="#f0a3b5" stroke-width="5" fill="none" stroke-linecap="round"/>'},
+{id:'flocke',name:'Häsli Flocke',line:'Flocke hat dir das allerschönste Rüebli aufgehoben.',c:'#efe9f3',b:'#ffffff',ear:'long',ei:'#f7b5c6',nose:'tri',
+ pre:'<circle cx="146" cy="136" r="11" fill="#fff"/>',
+ post:'<path d="M112 152 146 118 154 126z" fill="#ff8c2b"/><path d="M148 116l10-10M151 121l12-4M146 113l2-13" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>'},
+{id:'fritz',name:'Fröschli Fritz',line:'Fritz quakt dir ein Ständchen. Schön ist es nicht, aber es kommt von Herzen.',c:'#6cc24a',b:'#d8f2b8',muz:0,eye:0,
+ pre:two(s=>`<circle cx="${100+s*22}" cy="42" r="17" fill="#6cc24a"/>`),
+ mid:two(s=>`<circle cx="${100+s*22}" cy="42" r="11" fill="#fff"/><circle cx="${100+s*22}" cy="43" r="5.5" fill="${INK}"/>`)+`<path d="M76 84q24 18 48 0" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`},
+{id:'coco',name:'Äffli Coco',line:'Coco macht heute nur Quatsch – und hofft, dass du mitlachst.',c:'#8a5a3b',b:'#f3d3ae',ear:'big',er:17,eary:72,ei:'#f3d3ae',muz:0,nose:'nostrils',nc:'#7a4a33',ny:82,ey:70,
+ mid:'<circle cx="86" cy="70" r="17" fill="#f3d3ae"/><circle cx="114" cy="70" r="17" fill="#f3d3ae"/><ellipse cx="100" cy="92" rx="24" ry="17" fill="#f3d3ae"/>',
+ pre:'<path d="M144 136q26 2 26-22q0-14-12-12" stroke="#8a5a3b" stroke-width="7" fill="none" stroke-linecap="round"/>',
+ post:`<path d="M90 99q10 8 20 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`},
+{id:'stupsi',name:'Igel Stupsi',line:'Stupsi bringt dir einen Apfel und eine ganz vorsichtige Umarmung.',svg:SH+`
+<ellipse cx="100" cy="140" rx="58" ry="16" fill="#c79a6e"/><path d="${spikes()}" fill="#7a5232"/>
+<ellipse cx="86" cy="110" rx="42" ry="28" fill="#9a6a43" opacity=".55"/>
+<circle cx="80" cy="60" r="13" fill="#e5383b"/><ellipse cx="76" cy="55" rx="4" ry="3" fill="#fff" opacity=".5"/>
+<path d="M80 47v-7" stroke="#5a3a20" stroke-width="3" stroke-linecap="round"/><ellipse cx="88" cy="41" rx="7" ry="4" transform="rotate(-25 88 41)" fill="#4caf50"/>
+<circle cx="142" cy="100" r="8" fill="#e8c095"/><path d="M134 102Q176 106 186 126Q178 146 136 146Z" fill="#f3d6b0"/>
+<circle cx="186" cy="125" r="6" fill="${INK}"/><circle cx="160" cy="116" r="4.5" fill="${INK}"/><circle cx="161.5" cy="114.5" r="1.5" fill="#fff"/>
+<circle cx="164" cy="131" r="5" fill="#f78ca0" opacity=".6"/><path d="M176 136q-5 4-10 1" stroke="${INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="72" cy="155" rx="12" ry="6" fill="#6b4428"/><ellipse cx="128" cy="155" rx="12" ry="6" fill="#6b4428"/>`},
+{id:'piep',name:'Küken Piep',line:'Piep ist noch klein, hat dich aber schon riesig gern.',c:'#ffd84a',b:'#ffe98a',muz:0,nose:'beak',f:'#ff9d2b',
+ pre:'<path d="M94 40q-8-18 4-22q-2 10 4 20zM104 40q2-16 16-14q-8 6-8 16z" fill="#ffd84a"/>',post:wings('#f5c400')},
+{id:'timo',name:'Tiger Timo',line:'Timo ist heute ganz zahm und möchte nur gekrault werden.',c:'#f59a34',b:'#fff1dc',ear:'round',ei:'#fff1dc',nose:'tri',wh:1,pre:catTail('#e0862f'),
+ mid:stripe('M100 37v11M88 39l3 10M112 39l-3 10M63 66l12 3M61 79h12M137 66l-12 3M139 79h-12'),
+ bodyx:stripe('M58 120l12 3M57 133h12M142 120l-12 3M143 133h-12')},
+{id:'nussi',name:'Eichhörnli Nussi',line:'Nussi hat eine Nuss für dich versteckt. Wo genau, weiss es leider nicht mehr.',c:'#c8622a',b:'#fbe3c8',ear:'tuft',nose:'oval',
+ pre:'<path d="M140 152q46-8 42-60q-4-36-36-32q-20 4-14 26q18-8 22 12q4 24-22 38z" fill="#b0521f"/>',
+ post:'<ellipse cx="100" cy="134" rx="10" ry="12" fill="#c99a56"/><path d="M88 129q12-13 24 0z" fill="#7a5232"/>'},
+{id:'pipa',name:'Entli Pipa',line:'Pipa sagt: Kopf hoch und Füsse ins warme Wasser.',svg:SH+`
+<path d="M140 114q22-8 18-28q-10 12-26 14z" fill="#f5c400"/><ellipse cx="98" cy="124" rx="50" ry="36" fill="#ffd43b"/>
+<path d="M78 118q20 28 52 4q-26 6-52-4z" fill="#f5b700"/><circle cx="88" cy="74" r="32" fill="#ffd43b"/>
+<ellipse cx="80" cy="58" rx="12" ry="7" fill="#fff" opacity=".35"/><path d="M86 44q2-14 12-10q-7 2-5 11z" fill="#ffd43b"/>
+<circle cx="76" cy="70" r="5" fill="${INK}"/><circle cx="77.5" cy="68.5" r="1.7" fill="#fff"/>
+<path d="M46 82q8-11 24-5q-6 13-24 5z" fill="#ff8c2b"/><circle cx="88" cy="88" r="6" fill="#f78ca0" opacity=".5"/>
+<ellipse cx="84" cy="157" rx="13" ry="5" fill="#ff8c2b"/><ellipse cx="114" cy="157" rx="13" ry="5" fill="#ff8c2b"/>`},
+{id:'elmar',name:'Elefäntli Elmar',line:'Elmar vergisst nie – schon gar nicht, wie lieb du bist.',c:'#9fb4cc',b:'#c7d6e6',ear:'huge',ec:'#8ea5bf',ei:'#f3c1cf',muz:0,ex:18,
+ post:'<path d="M100 84v22q0 16 16 12" stroke="#8ea5bf" stroke-width="15" fill="none" stroke-linecap="round"/>'}
+].map(a=>({...a,svg:a.svg||critter(a)}));
+const byId=id=>ANIMALS.find(a=>a.id===id)||ANIMALS[0];
+const pic=a=>`<svg viewBox="0 0 200 170" role="img" aria-label="${esc(a.name)}">${a.svg}</svg>`;
+const PET=['schnurrt zufrieden','freut sich riesig','kuschelt sich an dich','macht einen Luftsprung','schickt dir ein Küssli','strahlt über das ganze Gesicht'];
+
+/* ---------- Farbwelt: Tageszeit und Jahreszeit ---------- */
 const PAL={
 morgen:{top:'#b9d9ff',bot:'#ffd9e4',sun:'#fff3c9',sunY:250,far:'#97b4e6',mid:'#8fc79a',near:'#64a776',lake:'#8cc0ee',snow:'#fff',ink:'#13294b',win:'#ffe8a3',tree:'#3f7f5a',clouds:1,
  page:{bg:'#e3efff',card:'#ffffff',ink:'#13294b',muted:'#52668a',deep:'#2c64c9',field:'#eef5ff',line:'#d0e2fa'}},
@@ -315,115 +567,223 @@ abend:{top:'#5d5ab4',bot:'#ff8f66',sun:'#ffe08a',sunY:300,far:'#9c5a8c',mid:'#7d
  page:{bg:'#ffe0d1',card:'#fff8f4',ink:'#33183a',muted:'#75536a',deep:'#5b4fae',field:'#ffeee6',line:'#f5cdbd'}},
 nacht:{top:'#0b1533',bot:'#2a3670',sun:'#f4f1d0',sunY:120,far:'#3a3f6e',mid:'#2b3d4f',near:'#1f3a34',lake:'#2c3a6b',snow:'#c9d2f0',ink:'#eef2ff',win:'#ffd36b',tree:'#16302a',stars:1,dark:1,
  page:{bg:'#0e1835',card:'#18254d',ink:'#eaf0ff',muted:'#a9b7dc',deep:'#3f66cf',field:'#1f2d5a',line:'#2c3d70'}}};
-function tree(x,y,s,c){return `<path d="M${x} ${y-62*s}L${x-22*s} ${y-22*s}L${x-10*s} ${y-24*s}L${x-30*s} ${y+2*s}H${x+30*s}L${x+10*s} ${y-24*s}L${x+22*s} ${y-22*s}Z" fill="${c}"/><path d="M${x} ${y-62*s}L${x+30*s} ${y+2*s}H${x}Z" fill="#000" opacity=".15"/>`}
-function scene(p){
- let sky='';
- if(p.stars){let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<80;i++)sky+=`<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*280).toFixed(0)}" r="${(r()*1.8+.6).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.4).toFixed(2)}"/>`;
+const SEASON={
+winter:{snow:1,morgen:{mid:'#e3ecff',near:'#ffffff',lake:'#b7d3f2'},tag:{mid:'#dfeeff',near:'#ffffff',lake:'#9fcbf0'},abend:{mid:'#d6adc4',near:'#f1d5d6',lake:'#e0a59c'},nacht:{mid:'#4a5685',near:'#6f7bab',lake:'#34427a'}},
+fruehling:{blossom:1,morgen:{mid:'#a5d6a0',near:'#7cbf82'},tag:{mid:'#8fd08a',near:'#5fb268'}},
+sommer:{},
+herbst:{trees:['#d9822b','#c4472d','#e0a93a'],morgen:{mid:'#c2c57c',near:'#9aa85a'},tag:{mid:'#b5bd62',near:'#8a9a45'}}};
+const seasonOf=m=>m===11||m<2?'winter':m<5?'fruehling':m<8?'sommer':'herbst';
+function scene(p,se){
+ let n=0;
+ const tree=(x,y,s)=>{const c=se.trees&&!p.dark?se.trees[n++%se.trees.length]:p.tree;
+  return `<path d="M${x} ${y-62*s}L${x-22*s} ${y-22*s}L${x-10*s} ${y-24*s}L${x-30*s} ${y+2*s}H${x+30*s}L${x+10*s} ${y-24*s}L${x+22*s} ${y-22*s}Z" fill="${c}"/><path d="M${x} ${y-62*s}L${x+30*s} ${y+2*s}H${x}Z" fill="#000" opacity=".15"/>`+
+  (se.snow?`<path d="M${x} ${y-62*s}L${x-13*s} ${y-38*s}L${x} ${y-43*s}L${x+13*s} ${y-38*s}Z" fill="${p.snow}"/>`:'')};
+ let sky='',s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
+ if(p.stars){for(let i=0;i<80;i++)sky+=`<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*280).toFixed(0)}" r="${(r()*1.8+.6).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.4).toFixed(2)}"/>`;
   const y=p.sunY;sky+=`<circle cx="900" cy="${y}" r="70" fill="${p.sun}" opacity=".12"/><path d="M900 ${y-38}A38 38 0 1 0 900 ${y+38}A50 50 0 0 1 900 ${y-38}Z" fill="${p.sun}"/>`}
  else sky+=`<circle cx="900" cy="${p.sunY}" r="96" fill="${p.sun}" opacity=".35"/><circle cx="900" cy="${p.sunY}" r="60" fill="${p.sun}"/>`;
  if(p.clouds)sky+=`<g fill="#fff" opacity=".85"><ellipse cx="250" cy="120" rx="70" ry="22"/><ellipse cx="300" cy="104" rx="46" ry="26"/><ellipse cx="640" cy="70" rx="56" ry="17"/><ellipse cx="676" cy="58" rx="34" ry="19"/></g>`;
  const refl=[440,456,472,488].map((y,i)=>`<rect x="${900-(70-i*14)}" y="${y}" width="${2*(70-i*14)}" height="4" rx="2" fill="${p.sun}" opacity=".55"/>`).join('');
+ let extra='';
+ if(se.snow){extra+='<g fill="#fff" opacity=".9">';for(let i=0;i<18;i++)extra+=`<circle class="fl" cx="${(r()*1200).toFixed(0)}" cy="0" r="${(r()*2.5+2).toFixed(1)}" style="animation-duration:${(r()*8+9).toFixed(1)}s;animation-delay:-${(r()*16).toFixed(1)}s"/>`;extra+='</g>'}
+ if(se.blossom&&!p.dark)extra+=dots([[90,476,5],[150,462,4],[236,470,5],[300,488,4],[430,492,5],[500,476,4],[880,502,5],[960,488,4],[1040,500,5],[1160,492,4]],'#ffd1e3')+dots([[120,490,4],[200,480,4],[470,500,4],[1000,506,4],[1110,484,4]],'#ffffff');
  return sky+`
 <path d="M0 330L140 230L230 290L380 170L520 280L640 210L780 300L930 160L1060 260L1200 200V520H0Z" fill="${p.far}"/>
 <path d="M380 170L230 290L330 340ZM930 160L780 300L880 340ZM640 210L520 280L600 330Z" fill="#000" opacity=".08"/>
 <path d="M380 170L330 210L352 202L372 216L392 202L412 214L431 210ZM930 160L887 200L905 194L922 208L942 194L962 206L982 200ZM640 210L597 235L615 231L632 242L650 230L665 238L679 235Z" fill="${p.snow}"/>
 <path d="M0 380Q180 320 400 360Q640 400 860 350Q1040 315 1200 345V520H0Z" fill="${p.mid}"/>
-${tree(560,392,.7,p.tree)}${tree(600,398,.6,p.tree)}${tree(1010,352,.6,p.tree)}
+${tree(560,392,.7)}${tree(600,398,.6)}${tree(1010,352,.6)}
 <path d="M0 430Q300 412 600 424Q900 436 1200 418V520H0Z" fill="${p.lake}"/>
 ${refl}
-<rect x="170" y="392" width="72" height="50" fill="#f3dcbc"/>
-<rect x="206" y="392" width="36" height="50" fill="#000" opacity=".1"/>
+<rect x="170" y="392" width="72" height="50" fill="#f3dcbc"/><rect x="206" y="392" width="36" height="50" fill="#000" opacity=".1"/>
 <path d="M156 398L206 356L256 398Z" fill="#b8323a"/><path d="M206 356L256 398H206Z" fill="#000" opacity=".15"/>
+${se.snow?`<path d="M156 398L206 356L256 398H243L206 367L169 398Z" fill="${p.snow}"/>`:''}
 <rect x="182" y="406" width="16" height="14" rx="2" fill="${p.win}"/><rect x="214" y="406" width="16" height="14" rx="2" fill="${p.win}"/>
 ${p.stars?`<circle cx="206" cy="413" r="40" fill="${p.win}" opacity=".12"/>`:''}
 <path d="M0 455Q260 395 560 470Q600 482 640 520H0Z" fill="${p.near}"/>
 <path d="M820 520Q980 450 1200 465V520Z" fill="${p.near}"/>
-${tree(330,450,1,p.tree)}${tree(378,462,.8,p.tree)}${tree(60,452,.9,p.tree)}${tree(1080,470,1,p.tree)}${tree(1132,478,.85,p.tree)}`;
+${tree(330,450,1)}${tree(378,462,.8)}${tree(60,452,.9)}${tree(1080,470,1)}${tree(1132,478,.85)}${extra}`;
 }
 
-/* ---------- Einstellungen ---------- */
-const DEF={name:'Mami',von:''};
+/* ---------- gespeicherte Dinge ---------- */
+const DEF={name:'Mami',von:'',bday:''};
 let set=Object.assign({},DEF,S.get('set',{}));
+let stars=S.get('stars',0);
+let disc=S.get('disc',{ids:[],day:'',today:'',bonus:''});
+let state={},fi=0,R={date:'',done:[]},today='',sel='',isNew=false;
 
-/* ---------- Tagesinhalt ---------- */
-let state={},ai=0,fi=0,R={date:'',done:[]};
-function nextSpecial(today){
+let tt;
+function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},4500)}
+function addStars(n){stars=Math.max(0,stars+n);S.set('stars',stars);$('stars').textContent=stars+' Sternli'}
+function hearts(host,x,y){for(let k=0;k<8;k++){const s=document.createElement('span');s.className='hp';s.innerHTML=HEART;
+ s.style.left=(x-12+Math.random()*60-30)+'px';s.style.top=y+'px';
+ s.style.setProperty('--dx',(Math.random()*140-70).toFixed(0)+'px');s.style.animationDelay=(k*70)+'ms';
+ host.appendChild(s);setTimeout(()=>s.remove(),2200)}}
+
+/* ---------- Kalender ---------- */
+const muttertag=y=>{const m=new Date(y,4,1);return new Date(y,4,1+(7-m.getDay())%7+7)};
+function nextSpecial(){
  const t0=parseYmd(today),y0=t0.getFullYear(),list=[];
  for(const y of [y0,y0+1]){
-  const m=new Date(y,4,1);
-  list.push(['Heiligabend',new Date(y,11,24)],['Silvester',new Date(y,11,31)],['Frühlingsanfang',new Date(y,2,20)],['Muttertag',new Date(y,4,1+(7-m.getDay())%7+7)]);
+  list.push(['Neujahr','Neujahr',new Date(y,0,1)],['Frühlingsanfang','Frühlingsanfang',new Date(y,2,20)],['zum Muttertag','Muttertag',muttertag(y)],['zum 1. August','der 1. August',new Date(y,7,1)],['zum Samichlaus','Samichlaus',new Date(y,11,6)],['Heiligabend','Heiligabend',new Date(y,11,24)],['Silvester','Silvester',new Date(y,11,31)]);
+  if(set.bday){const b=parseYmd(set.bday);list.push(['zu deinem Geburtstag','dein Geburtstag',new Date(y,b.getMonth(),b.getDate())])}
  }
- let best=null;for(const [n,d] of list){const diff=Math.round((d-t0)/864e5);if(diff>=0&&(!best||diff<best[1]))best=[n,diff]}
+ let best=null;for(const [bis,ist,d] of list){const diff=Math.round((d-t0)/864e5);if(diff>=0&&(!best||diff<best[2]))best=[bis,ist,diff]}
  return best;
 }
-function slotOf(h){return h>=5&&h<10?'morgen':h>=10&&h<17?'tag':h>=17&&h<21?'abend':'nacht'}
-function hallo(h){return h<5?'Gute Nacht':h<11?'Guten Morgen':h<14?'Schönen Mittag':h<18?'Schönen Nachmittag':h<22?'Schönen Abend':'Gute Nacht'}
+function festtag(now){
+ const md=pad(now.getMonth()+1)+'-'+pad(now.getDate());
+ if(set.bday&&set.bday.slice(5)===md)return 'Alles Gueti zum Geburtstag';
+ if(ymd(muttertag(now.getFullYear()))===today)return 'Alles Liebe zum Muttertag';
+ return {'01-01':'Es guets Nöis','12-24':'Schöni Wiehnachte','12-25':'Schöni Wiehnachte','12-26':'Schöni Wiehnachte'}[md]||'';
+}
+const slotOf=h=>h>=5&&h<10?'morgen':h>=10&&h<17?'tag':h>=17&&h<21?'abend':'nacht';
+const hallo=h=>h<5?'Gute Nacht':h<11?'Guten Morgen':h<14?'Schönen Mittag':h<18?'Schönen Nachmittag':h<22?'Schönen Abend':'Gute Nacht';
 
-function applyColors(tod){
- const p=PAL[tod],r=document.documentElement.style,hero=$('hero');
+function applyColors(tod,now){
+ const se=SEASON[seasonOf(now.getMonth())],p=Object.assign({},PAL[tod],se[tod]||{}),r=document.documentElement.style,hero=$('hero');
  for(const [k,v] of Object.entries(p.page))r.setProperty('--'+k,v);
  r.setProperty('color-scheme',p.dark?'dark':'light');
  hero.style.setProperty('--htop',p.top);hero.style.setProperty('--hbot',p.bot);hero.style.setProperty('--hink',p.ink);
- $('scene').innerHTML=scene(p);
- document.querySelector('meta[name=theme-color]')?.setAttribute('content',p.top);
+ $('scene').innerHTML=scene(p,se);
+ document.querySelector('meta[name=theme-color]').setAttribute('content',p.top);
 }
-function renderGreet(){$('greet').textContent=hallo(new Date().getHours())+', '+set.name}
+function renderGreet(){const now=new Date();$('greet').textContent=(festtag(now)||hallo(now.getHours()))+', '+set.name}
+function renderDate(){
+ let txt=parseYmd(today).toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'});
+ const sp=nextSpecial();
+ if(sp&&sp[2]<=21)txt+=' · '+(sp[2]===0?'Heute ist '+sp[1]+'!':sp[2]===1?'Morgen ist '+sp[1]:'Noch '+sp[2]+' Tage bis '+sp[0]);
+ $('date').textContent=txt;
+}
 function renderR(){
  const h=new Date().getHours(),cur=h<12?0:h<18?1:2;
  $('remList').innerHTML=REM.map((g,i)=>{const done=R.done.includes(i);
-  return `<li class="${i===cur?'now ':''}${done?'done':''}"><b>${g.label}</b><p class="rt">${esc(g.list[(state.dayNo*(i+3)+i)%g.list.length])}</p><label class="chk"><input type="checkbox" data-rem="${i}" ${done?'checked':''}>${done?'Gemacht':'Abhaken'}</label></li>`}).join('');
+  return `<li class="${i===cur?'now ':''}${done?'done':''}"><b>${g.label}</b><p class="rt">${esc(g.list[(state.dayNo+i*5)%g.list.length])}</p><label class="chk"><input type="checkbox" data-rem="${i}" ${done?'checked':''}>${done?'Gemacht':'Abhaken'}</label></li>`}).join('');
 }
-function renderA(){const a=ANIMALS[ai];$('aPic').innerHTML=`<svg viewBox="0 0 200 170" role="img" aria-label="${esc(a.name)}">${a.svg}</svg>`;$('aName').textContent=a.name;$('aLine').textContent=a.line}
+
+/* ---------- Tierli entdecken ---------- */
+function discover(id){if(!disc.ids.includes(id))disc.ids.push(id);S.set('disc',disc)}
+function dailyAnimal(){
+ if(!canSave)return ANIMALS[state.dayNo%ANIMALS.length].id;
+ if(disc.day===today&&disc.today)return disc.today;
+ const next=ANIMALS.find(a=>!disc.ids.includes(a.id));
+ isNew=!!next;disc.day=today;disc.today=(next||ANIMALS[state.dayNo%ANIMALS.length]).id;discover(disc.today);
+ return disc.today;
+}
+function renderToday(){const a=byId(disc.today||sel);$('aPic').innerHTML=pic(a);$('aName').textContent=a.name;$('aLine').textContent=a.line;$('aNew').hidden=!isNew}
+function renderAlbum(){
+ const known=canSave?disc.ids:ANIMALS.map(a=>a.id);
+ $('aCount').textContent=known.length+' von '+ANIMALS.length+' entdeckt';
+ const a=byId(sel);$('sPic').innerHTML=pic(a);$('sName').textContent=a.name;$('sLine').textContent=a.line;
+ $('album').innerHTML=ANIMALS.map(x=>known.includes(x.id)
+  ?`<button type="button" data-a="${x.id}" aria-pressed="${x.id===sel}">${pic(x)}${esc(x.name.split(' ').pop())}</button>`
+  :`<div><svg viewBox="0 0 200 170" aria-hidden="true">${x.svg}</svg>Noch geheim</div>`).join('');
+}
+function pet(btn,a){btn.classList.remove('pet');void btn.offsetWidth;btn.classList.add('pet');hearts(btn,btn.offsetWidth/2,btn.offsetHeight/3);toast(a.name.split(' ').pop()+' '+PET[rnd(PET.length)]+'.')}
+$('aPic').addEventListener('click',()=>pet($('aPic'),byId(disc.today||sel)));
+$('sPic').addEventListener('click',()=>pet($('sPic'),byId(sel)));
+$('album').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;sel=b.dataset.a;renderAlbum();$('sPic').scrollIntoView({block:'nearest'})});
+
+/* ---------- Memory ---------- */
+let G={lv:6,cards:[],first:-1,lock:false,moves:0,found:0};
+const BACK='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:44%"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.7 4.5c2.2 0 3.9 1.2 5.3 3 1.4-1.8 3.1-3 5.3-3 3.8 0 5.8 4.1 4.3 7.4C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function newGame(){
+ const ids=shuffle(ANIMALS.map(a=>a.id)).slice(0,G.lv);
+ G.cards=shuffle([...ids,...ids]).map(id=>({id,open:false,done:false}));G.first=-1;G.lock=false;G.moves=0;G.found=0;renderG();
+}
+function renderG(){
+ $('grid').innerHTML=G.cards.map((c,i)=>{const a=byId(c.id),up=c.open||c.done;
+  return `<button type="button" data-i="${i}" class="${c.done?'done':c.open?'open':''}" aria-label="${up?esc(a.name):'Verdeckte Karte '+(i+1)}">${up?`<svg viewBox="0 0 200 170" aria-hidden="true">${a.svg}</svg>`:BACK}</button>`}).join('');
+ $('moves').textContent=G.moves+(G.moves===1?' Zug':' Züge');
+ const best=S.get('best'+G.lv,0);$('best').textContent=best?'· Bestes Spiel: '+best+' Züge':'';
+}
+$('grid').addEventListener('click',e=>{
+ const b=e.target.closest('[data-i]');if(!b||G.lock)return;
+ const i=Number(b.dataset.i),c=G.cards[i];if(c.open||c.done)return;
+ c.open=true;
+ if(G.first<0){G.first=i;renderG();return}
+ const f=G.cards[G.first];G.first=-1;G.moves++;
+ if(f.id===c.id){f.done=c.done=true;f.open=c.open=false;G.found++;renderG();if(G.found===G.lv)win();return}
+ G.lock=true;renderG();
+ setTimeout(()=>{f.open=c.open=false;G.lock=false;renderG()},1000);
+});
+function win(){
+ const best=S.get('best'+G.lv,0);if(!best||G.moves<best)S.set('best'+G.lv,G.moves);
+ addStars(1);renderG();
+ const rest=ANIMALS.filter(a=>!disc.ids.includes(a.id));
+ if(canSave&&disc.bonus!==today&&rest.length){const a=rest[rnd(rest.length)];disc.bonus=today;discover(a.id);sel=a.id;renderAlbum();
+  toast('Geschafft in '+G.moves+' Zügen! Bonus-Tierli entdeckt: '+a.name+'.')}
+ else toast('Geschafft in '+G.moves+' Zügen – bravo! Ein Sternli für dich.');
+}
+$('newGame').addEventListener('click',newGame);
+for(const b of document.querySelectorAll('[data-lv]'))b.addEventListener('click',()=>{
+ G.lv=Number(b.dataset.lv);for(const x of document.querySelectorAll('[data-lv]'))x.setAttribute('aria-pressed',x===b);newGame()});
+
+/* ---------- Atempause ---------- */
+const PH=[['Einatmen',4,1],['Halten',2,1],['Ausatmen',6,.55]];let bT=0,bOn=false;
+function stopBreath(msg){clearTimeout(bT);bOn=false;const el=$('breath');el.style.transitionDuration='1s';el.style.transform='scale(.55)';
+ $('bLabel').textContent=msg||'Bereit?';$('bRound').textContent='Fünf ruhige Atemzüge';$('bBtn').textContent='Atempause starten'}
+function breathe(round,i){
+ if(round>5){stopBreath('Schön');addStars(1);toast('Das hat gutgetan. Ein Sternli für dich.');return}
+ const [txt,sec,sc]=PH[i],el=$('breath');
+ el.style.transitionDuration=sec+'s';el.style.transform='scale('+sc+')';
+ $('bLabel').textContent=txt;$('bRound').textContent='Atemzug '+round+' von 5';
+ bT=setTimeout(()=>breathe(i===2?round+1:round,(i+1)%3),sec*1000);
+}
+$('bBtn').addEventListener('click',()=>{if(bOn){stopBreath();return}bOn=true;$('bBtn').textContent='Abbrechen';breathe(1,0)});
+
+/* ---------- Heute ---------- */
+$('remList').addEventListener('change',e=>{
+ const i=Number(e.target.dataset.rem);if(Number.isNaN(i))return;
+ const on=e.target.checked;R.done=on?[...R.done.filter(x=>x!==i),i]:R.done.filter(x=>x!==i);S.set('rem',R);addStars(on?1:-1);renderR();
+ if(on)toast(R.done.length===3?'Alle drei geschafft – wunderbar!':'Schön, dass du dir das gegönnt hast.');
+});
+$('fNext').addEventListener('click',()=>{fi=(fi+1)%FACTS.length;$('fact').textContent=FACTS[fi]});
+let lastH=-1;
+$('herzBtn').addEventListener('click',()=>{
+ let i;do{i=rnd(HERZ.length)}while(i===lastH);lastH=i;
+ const b=$('bubble');b.textContent=HERZ[i]+(set.von?' – '+set.von:'');b.hidden=false;
+ const btn=$('herzBtn');hearts($('hz'),btn.offsetLeft+btn.offsetWidth/2,btn.offsetTop-6);
+});
+
+for(const k of ['name','von','bday'])$('s_'+k).value=set[k];
+$('setForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ for(const k of ['name','von','bday'])set[k]=$('s_'+k).value.trim()||DEF[k];
+ S.set('set',set);renderGreet();renderDate();$('saved').hidden=false;setTimeout(()=>{$('saved').hidden=true},2500);
+});
 
 function update(){
- const now=new Date(),today=ymd(now),h=now.getHours(),tod=slotOf(h),slot=h<12?0:h<18?1:2;
- if(today!==state.today){
-  state.today=today;state.dayNo=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
-  let txt=now.toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'});
-  const sp=nextSpecial(today);
-  if(sp&&sp[1]<=21)txt+=' · '+(sp[1]===0?'Heute ist '+sp[0]+'!':sp[1]===1?'Morgen ist '+sp[0]:'Noch '+sp[1]+' Tage bis '+sp[0]);
-  $('date').textContent=txt;
+ const now=new Date(),h=now.getHours(),tod=slotOf(h),slot=h<12?0:h<18?1:2;
+ if(ymd(now)!==today){
+  today=ymd(now);state.dayNo=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+  renderDate();
   $('spruch').textContent=SPRUECHE[state.dayNo%SPRUECHE.length];
-  ai=state.dayNo%ANIMALS.length;fi=(state.dayNo*7)%FACTS.length;
-  renderA();$('fact').textContent=FACTS[fi];
+  $('bThought').textContent=THOUGHTS[state.dayNo%THOUGHTS.length];
+  fi=state.dayNo%FACTS.length;$('fact').textContent=FACTS[fi];
   R=S.get('rem',{});if(R.date!==today)R={date:today,done:[]};
-  state.slot=-1;
+  sel=dailyAnimal();if(!canSave)disc.today=sel;renderToday();renderAlbum();
+  state.slot=-1;state.tod='';
  }
- if(tod!==state.tod){state.tod=tod;applyColors(tod)}
+ if(tod!==state.tod){state.tod=tod;applyColors(tod,now)}
  if(slot!==state.slot){state.slot=slot;renderR()}
  renderGreet();
 }
 
-let tt;
-function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},4000)}
+/* ---------- Bereiche ---------- */
+const VIEWS=['heute','tierli','spiel','pause'];
+function route(){
+ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'heute';
+ for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;
+ for(const a of document.querySelectorAll('.tabs a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ if(v==='spiel'&&!G.cards.length)newGame();
+ if(v!=='pause'&&bOn)stopBreath();
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);
 
-$('remList').addEventListener('change',e=>{
- const i=Number(e.target.dataset.rem);if(Number.isNaN(i))return;
- R.done=e.target.checked?[...R.done.filter(x=>x!==i),i]:R.done.filter(x=>x!==i);S.set('rem',R);renderR();
- if(e.target.checked)toast(R.done.length===3?'Alle drei geschafft – wunderbar!':'Schön, dass du dir das gegönnt hast.');
-});
-$('aNext').addEventListener('click',()=>{ai=(ai+1)%ANIMALS.length;renderA()});
-$('fNext').addEventListener('click',()=>{fi=(fi+1)%FACTS.length;$('fact').textContent=FACTS[fi]});
-
-let lastH=-1;
-$('herzBtn').addEventListener('click',()=>{
- let i;do{i=Math.floor(Math.random()*HERZ.length)}while(i===lastH);lastH=i;
- const b=$('bubble');b.textContent=HERZ[i]+(set.von?' – '+set.von:'');b.hidden=false;
- const btn=$('herzBtn'),host=$('hz');
- for(let k=0;k<8;k++){const s=document.createElement('span');s.className='hp';s.innerHTML=HEART;
-  s.style.left=(btn.offsetLeft+btn.offsetWidth/2-12+Math.random()*60-30)+'px';s.style.top=(btn.offsetTop-6)+'px';
-  s.style.setProperty('--dx',(Math.random()*140-70).toFixed(0)+'px');s.style.animationDelay=(k*70)+'ms';
-  host.appendChild(s);setTimeout(()=>s.remove(),2200)}
-});
-
-for(const k of ['name','von'])$('s_'+k).value=set[k];
-$('setForm').addEventListener('submit',e=>{
- e.preventDefault();
- for(const k of ['name','von'])set[k]=$('s_'+k).value.trim()||DEF[k];
- S.set('set',set);renderGreet();$('saved').hidden=false;setTimeout(()=>{$('saved').hidden=true},2500);
-});
-
-update();
+addStars(0);update();route();
 const clock=setInterval(update,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
 }
