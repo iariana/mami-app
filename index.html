@@ -95,6 +95,21 @@ main,.page{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,44px) max(5vw,1
 #grid .open{background:var(--field)}
 #grid .done{background:var(--card);box-shadow:inset 0 0 0 3px #ffd43b;cursor:default}
 #grid button:active{transform:scale(.95)}
+#wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:420px;width:100%;margin:0 auto}
+#wgrid button{aspect-ratio:1;border:0;border-radius:50%;background:var(--card);box-shadow:inset 0 -12px 0 var(--line);padding:6px;cursor:pointer;display:grid;place-items:center}
+#wgrid svg{width:100%;height:auto}
+.qpic{max-width:340px;margin:0 auto;cursor:default}
+.sil svg{filter:brightness(0);opacity:.25}
+#qopts{display:grid;gap:10px;max-width:420px;width:100%;margin:0 auto}
+#qopts .btn{white-space:normal;min-height:52px;background:var(--card);color:var(--ink)}
+#qopts .ok{background:#2e9d5b;color:#fff}
+#qopts .no{background:#c9485b;color:#fff}
+#fw{display:block;width:100%;height:min(60vh,440px);border-radius:26px;background:#0b1533;touch-action:manipulation;cursor:pointer}
+.fest{background:#0b1533;color:#fff}
+.fest .btn{background:#ffd43b;color:#3a2a00}
+.fest .btn.soft{background:#ffffff26;color:#fff}
+.mid{text-align:center}
+.duo[data-g]{grid-template-columns:minmax(0,1fr);gap:16px}
 
 /* Atempause */
 .pause{justify-items:center;text-align:center}
@@ -137,6 +152,14 @@ summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;display:
   </header>
 
   <main>
+    <section class="card fest" id="festCard" hidden>
+      <h2 id="festT">Silvester</h2>
+      <p class="factTxt" id="festW"></p>
+      <div class="lv">
+        <button class="btn" id="festFw" type="button">Feuerwerk zünden</button>
+        <button class="btn soft" id="festN" type="button">Noch ein Wunsch</button>
+      </div>
+    </section>
     <section class="card">
       <div class="head">
         <h2>Kleine Erinnerungen für heute</h2>
@@ -195,19 +218,54 @@ summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;display:
 </section>
 
 <section data-view="spiel" class="page" hidden>
-  <div class="head">
-    <h1>Tierli-Memory</h1>
-    <div class="lv">
-      <button class="btn" type="button" data-lv="6" aria-pressed="true">Gemütlich</button>
-      <button class="btn" type="button" data-lv="10" aria-pressed="false">Knifflig</button>
+  <h1>Spiele</h1>
+  <div class="lv" style="margin-top:-8px">
+    <button class="btn" type="button" data-game="memory" aria-pressed="true">Memory</button>
+    <button class="btn" type="button" data-game="tippen" aria-pressed="false">Tierli-Tippen</button>
+    <button class="btn" type="button" data-game="raetsel" aria-pressed="false">Schatten-Rätsel</button>
+    <button class="btn" type="button" data-game="feuer" aria-pressed="false">Feuerwerk</button>
+  </div>
+
+  <div data-g="memory" class="duo">
+    <div class="head">
+      <p><b id="moves">0 Züge</b> <span class="sub" id="best"></span></p>
+      <div class="lv">
+        <button class="btn" type="button" data-lv="6" aria-pressed="true">Gemütlich</button>
+        <button class="btn" type="button" data-lv="10" aria-pressed="false">Knifflig</button>
+        <button class="btn soft" id="newGame" type="button">Neu mischen</button>
+      </div>
     </div>
+    <div id="grid"></div>
+    <p class="sub mid">Finde immer zwei gleiche Tierli.</p>
   </div>
-  <div class="head" style="margin-top:-6px">
-    <p><b id="moves">0 Züge</b> <span class="sub" id="best"></span></p>
-    <button class="btn soft" id="newGame" type="button">Neu mischen</button>
+
+  <div data-g="tippen" class="duo" hidden>
+    <div class="head">
+      <p><b id="wInfo">30 Sekunden</b> <span class="sub" id="wBest"></span></p>
+      <button class="btn" id="wBtn" type="button">Los geht's</button>
+    </div>
+    <div id="wgrid"></div>
+    <p class="sub mid">Tippe die Tierli an, bevor sie wieder verschwinden.</p>
   </div>
-  <div id="grid"></div>
-  <p class="sub" style="text-align:center">Finde immer zwei gleiche Tierli.</p>
+
+  <div data-g="raetsel" class="duo" hidden>
+    <div class="head">
+      <p><b id="qInfo">Runde 1 von 5</b></p>
+      <button class="btn soft" id="qBtn" type="button">Neu starten</button>
+    </div>
+    <div class="pic qpic sil" id="qPic"></div>
+    <div id="qopts"></div>
+    <p class="sub mid">Wer versteckt sich im Schatten?</p>
+  </div>
+
+  <div data-g="feuer" class="duo" hidden>
+    <div class="head">
+      <p><b id="fInfo">0 Raketen gezündet</b></p>
+      <button class="btn" id="fBig" type="button">Grosses Finale</button>
+    </div>
+    <canvas id="fw" aria-label="Nachthimmel für dein Feuerwerk"></canvas>
+    <p class="sub mid">Tippe in den Nachthimmel und zünde dein eigenes Feuerwerk.</p>
+  </div>
 </section>
 
 <section data-view="pause" class="page pause" hidden>
@@ -305,7 +363,38 @@ const HERZ=[
 'Schön, dass es dich gibt.',
 'Ein Küssli auf die Wange, nur für dich.',
 'Du bist tausendmal toller, als du denkst.',
-'Mit dir ist alles ein bisschen leichter.'];
+'Mit dir ist alles ein bisschen leichter.',
+'Du bist der Grund, warum ich weiss, wie Liebe geht.',
+'Wenn ich gross bin, will ich so werden wie du.',
+'Deine Stimme am Telefon macht jeden Tag besser.',
+'Kein Kuchen der Welt schmeckt wie deiner.',
+'Du hast das grösste Herz, das ich kenne.',
+'Ich bin so froh, dass genau du meine Mama bist.',
+'Du bist stärker als jeder Sturm.',
+'Danke für jedes Pflaster, jeden Trost und jedes Znüni.',
+'Bei dir darf ich immer ich sein.',
+'Du bist schöner, als du denkst.',
+'Ich trage dich immer im Herzen mit.',
+'Dein Lachen ist mein Lieblingsgeräusch.',
+'Du machst aus wenig immer ganz viel.',
+'Ein dickes Merci für deine Geduld mit mir.',
+'Heute schicke ich dir Sonne, egal wie das Wetter ist.',
+'Du bist und bleibst die Nummer eins.',
+'Was ich Gutes kann, habe ich von dir.',
+'Ich freue mich schon aufs nächste Mal bei dir.',
+'Du bist mein Daheim, egal wo ich bin.',
+'Tausend Küssli und eins obendrauf.'];
+const WISHES=[
+'Fürs neue Jahr wünsche ich dir ganz viele Gründe zum Lachen.',
+'Möge das neue Jahr so lieb zu dir sein, wie du es zu allen bist.',
+'Ich wünsche dir Gesundheit, Ruhe und jeden Tag einen kleinen Glücksmoment.',
+'Auf ein Jahr voller schöner Überraschungen – nur von der guten Sorte.',
+'Ich wünsche dir Zeit für alles, was dir Freude macht.',
+'Möge dein neues Jahr so hell leuchten wie das Feuerwerk heute Nacht.',
+'Auf viele gemeinsame Kafis, Umarmungen und Lachanfälle im neuen Jahr.',
+'Ich wünsche dir zwölf Monate Glück und 365 Tage Sonnenschein im Herzen.',
+'Das Beste am neuen Jahr: Du bist wieder dabei.',
+'Danke für dieses Jahr mit dir. Das nächste wird noch schöner.'];
 
 const FACTS=[
 'Seeotter halten sich beim Schlafen oft an den Pfoten, damit sie nicht voneinander wegtreiben.',
@@ -573,7 +662,8 @@ fruehling:{blossom:1,morgen:{mid:'#a5d6a0',near:'#7cbf82'},tag:{mid:'#8fd08a',ne
 sommer:{},
 herbst:{trees:['#d9822b','#c4472d','#e0a93a'],morgen:{mid:'#c2c57c',near:'#9aa85a'},tag:{mid:'#b5bd62',near:'#8a9a45'}}};
 const seasonOf=m=>m===11||m<2?'winter':m<5?'fruehling':m<8?'sommer':'herbst';
-function scene(p,se){
+const burst=(x,y,c,r)=>`<g stroke="${c}" stroke-width="4" stroke-linecap="round">`+Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,k=i%2?1:.72;return `<path d="M${(x+Math.cos(a)*r*.35).toFixed(0)} ${(y+Math.sin(a)*r*.35).toFixed(0)}L${(x+Math.cos(a)*r*k).toFixed(0)} ${(y+Math.sin(a)*r*k).toFixed(0)}"/>`}).join('')+`</g><circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`;
+function scene(p,se,fest){
  let n=0;
  const tree=(x,y,s)=>{const c=se.trees&&!p.dark?se.trees[n++%se.trees.length]:p.tree;
   return `<path d="M${x} ${y-62*s}L${x-22*s} ${y-22*s}L${x-10*s} ${y-24*s}L${x-30*s} ${y+2*s}H${x+30*s}L${x+10*s} ${y-24*s}L${x+22*s} ${y-22*s}Z" fill="${c}"/><path d="M${x} ${y-62*s}L${x+30*s} ${y+2*s}H${x}Z" fill="#000" opacity=".15"/>`+
@@ -582,6 +672,7 @@ function scene(p,se){
  if(p.stars){for(let i=0;i<80;i++)sky+=`<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*280).toFixed(0)}" r="${(r()*1.8+.6).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.4).toFixed(2)}"/>`;
   const y=p.sunY;sky+=`<circle cx="900" cy="${y}" r="70" fill="${p.sun}" opacity=".12"/><path d="M900 ${y-38}A38 38 0 1 0 900 ${y+38}A50 50 0 0 1 900 ${y-38}Z" fill="${p.sun}"/>`}
  else sky+=`<circle cx="900" cy="${p.sunY}" r="96" fill="${p.sun}" opacity=".35"/><circle cx="900" cy="${p.sunY}" r="60" fill="${p.sun}"/>`;
+ if(fest)sky+=burst(240,110,'#ffd43b',70)+burst(520,70,'#ff7aa8',52)+burst(700,150,'#7fd6ff',64)+burst(1060,90,'#b9ff9c',56)+burst(400,190,'#ffffff',40);
  if(p.clouds)sky+=`<g fill="#fff" opacity=".85"><ellipse cx="250" cy="120" rx="70" ry="22"/><ellipse cx="300" cy="104" rx="46" ry="26"/><ellipse cx="640" cy="70" rx="56" ry="17"/><ellipse cx="676" cy="58" rx="34" ry="19"/></g>`;
  const refl=[440,456,472,488].map((y,i)=>`<rect x="${900-(70-i*14)}" y="${y}" width="${2*(70-i*14)}" height="4" rx="2" fill="${p.sun}" opacity=".55"/>`).join('');
  let extra='';
@@ -635,8 +726,9 @@ function festtag(now){
  const md=pad(now.getMonth()+1)+'-'+pad(now.getDate());
  if(set.bday&&set.bday.slice(5)===md)return 'Alles Gueti zum Geburtstag';
  if(ymd(muttertag(now.getFullYear()))===today)return 'Alles Liebe zum Muttertag';
- return {'01-01':'Es guets Nöis','12-24':'Schöni Wiehnachte','12-25':'Schöni Wiehnachte','12-26':'Schöni Wiehnachte'}[md]||'';
+ return {'01-01':'Es guets Nöis','12-31':'En guete Rutsch','12-24':'Schöni Wiehnachte','12-25':'Schöni Wiehnachte','12-26':'Schöni Wiehnachte'}[md]||'';
 }
+const isFest=now=>['12-31','01-01'].includes(pad(now.getMonth()+1)+'-'+pad(now.getDate()));
 const slotOf=h=>h>=5&&h<10?'morgen':h>=10&&h<17?'tag':h>=17&&h<21?'abend':'nacht';
 const hallo=h=>h<5?'Gute Nacht':h<11?'Guten Morgen':h<14?'Schönen Mittag':h<18?'Schönen Nachmittag':h<22?'Schönen Abend':'Gute Nacht';
 
@@ -645,7 +737,7 @@ function applyColors(tod,now){
  for(const [k,v] of Object.entries(p.page))r.setProperty('--'+k,v);
  r.setProperty('color-scheme',p.dark?'dark':'light');
  hero.style.setProperty('--htop',p.top);hero.style.setProperty('--hbot',p.bot);hero.style.setProperty('--hink',p.ink);
- $('scene').innerHTML=scene(p,se);
+ $('scene').innerHTML=scene(p,se,isFest(now)&&(tod==='abend'||tod==='nacht'));
  document.querySelector('meta[name=theme-color]').setAttribute('content',p.top);
 }
 function renderGreet(){const now=new Date();$('greet').textContent=(festtag(now)||hallo(now.getHours()))+', '+set.name}
@@ -720,6 +812,97 @@ $('newGame').addEventListener('click',newGame);
 for(const b of document.querySelectorAll('[data-lv]'))b.addEventListener('click',()=>{
  G.lv=Number(b.dataset.lv);for(const x of document.querySelectorAll('[data-lv]'))x.setAttribute('aria-pressed',x===b);newGame()});
 
+/* ---------- Tierli-Tippen ---------- */
+let W={on:false,score:0,cell:-1,id:'',iv:0,end:0};
+function renderW(){
+ $('wgrid').innerHTML=Array.from({length:9},(_,i)=>`<button type="button" data-w="${i}" aria-label="${i===W.cell?esc(byId(W.id).name):'Leeres Loch'}">${i===W.cell?`<svg viewBox="0 0 200 170" aria-hidden="true">${byId(W.id).svg}</svg>`:''}</button>`).join('');
+ const left=Math.max(0,Math.ceil((W.end-Date.now())/1000));
+ $('wInfo').textContent=W.on?W.score+' Punkte · noch '+left+' Sekunden':'30 Sekunden';
+ const best=S.get('wbest',0);$('wBest').textContent=best?'· Rekord: '+best+' Punkte':'';
+}
+function stopW(done){
+ clearInterval(W.iv);if(!W.on)return;W.on=false;W.cell=-1;$('wBtn').textContent='Nochmal';
+ if(done){const best=S.get('wbest',0);if(W.score>best)S.set('wbest',W.score);addStars(1);toast(W.score+' Tierli erwischt – bravo! Ein Sternli für dich.')}
+ renderW();
+}
+function tickW(){
+ if(Date.now()>=W.end){stopW(true);return}
+ let c;do{c=rnd(9)}while(c===W.cell);W.cell=c;W.id=ANIMALS[rnd(ANIMALS.length)].id;renderW();
+}
+$('wBtn').addEventListener('click',()=>{
+ if(W.on){stopW(false);return}
+ W.on=true;W.score=0;W.end=Date.now()+30000;$('wBtn').textContent='Abbrechen';tickW();W.iv=setInterval(tickW,900);
+});
+$('wgrid').addEventListener('click',e=>{
+ const b=e.target.closest('[data-w]');if(!b||!W.on||Number(b.dataset.w)!==W.cell)return;
+ W.score++;W.cell=-1;renderW();
+});
+
+/* ---------- Schatten-Rätsel ---------- */
+let Q={round:0,score:0,ans:'',lock:false,opts:[]};
+function nextQ(){
+ if(Q.round>=5){$('qInfo').textContent=Q.score+' von 5 richtig';$('qopts').innerHTML='';addStars(1);
+  toast(Q.score===5?'Alle fünf erkannt – du kennst deine Tierli!':Q.score+' von 5 erkannt. Ein Sternli für dich.');return}
+ const ids=shuffle(ANIMALS.map(a=>a.id)).slice(0,3);Q.ans=ids[0];Q.opts=shuffle(ids);Q.lock=false;
+ $('qPic').classList.add('sil');$('qPic').innerHTML=`<svg viewBox="0 0 200 170" role="img" aria-label="Schatten eines Tierlis">${byId(Q.ans).svg}</svg>`;
+ $('qInfo').textContent='Runde '+(Q.round+1)+' von 5';
+ $('qopts').innerHTML=Q.opts.map(id=>`<button class="btn" type="button" data-q="${id}">${esc(byId(id).name)}</button>`).join('');
+}
+function startQ(){Q.round=0;Q.score=0;nextQ()}
+$('qBtn').addEventListener('click',startQ);
+$('qopts').addEventListener('click',e=>{
+ const b=e.target.closest('[data-q]');if(!b||Q.lock)return;Q.lock=true;
+ const right=b.dataset.q===Q.ans;if(right)Q.score++;
+ b.classList.add(right?'ok':'no');$('qopts').querySelector(`[data-q="${Q.ans}"]`).classList.add('ok');
+ $('qPic').classList.remove('sil');
+ setTimeout(()=>{Q.round++;nextQ()},1400);
+});
+
+/* ---------- Feuerwerk ---------- */
+const FW={p:[],run:false,n:0},FCOL=['#ffd43b','#ff7aa8','#7fd6ff','#b9ff9c','#ffffff','#ffa94d','#c9a7ff'];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeFw(){const c=$('fw'),d=Math.min(2,devicePixelRatio||1);if(c.clientWidth&&c.width!==Math.round(c.clientWidth*d)){c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d)}return d}
+function boom(x,y){
+ const d=sizeFw(),ctx=$('fw').getContext('2d'),col=FCOL[rnd(FCOL.length)];
+ FW.n++;$('fInfo').textContent=FW.n+(FW.n===1?' Rakete gezündet':' Raketen gezündet');
+ if(calm){ctx.strokeStyle=col;ctx.lineWidth=3*d;ctx.lineCap='round';for(let i=0;i<14;i++){const a=i*Math.PI/7;ctx.beginPath();ctx.moveTo(x*d+Math.cos(a)*18*d,y*d+Math.sin(a)*18*d);ctx.lineTo(x*d+Math.cos(a)*60*d,y*d+Math.sin(a)*60*d);ctx.stroke()}return}
+ for(let i=0;i<56;i++){const a=Math.random()*Math.PI*2,v=(Math.random()*3.4+1.2)*d;FW.p.push({x:x*d,y:y*d,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:col})}
+ if(!FW.run){FW.run=true;requestAnimationFrame(frameFw)}
+}
+function frameFw(){
+ const c=$('fw'),ctx=c.getContext('2d'),d=Math.min(2,devicePixelRatio||1);
+ ctx.fillStyle='rgba(11,21,51,.22)';ctx.fillRect(0,0,c.width,c.height);
+ FW.p=FW.p.filter(q=>q.life>0);
+ for(const q of FW.p){q.x+=q.vx;q.y+=q.vy;q.vy+=.035*d;q.vx*=.985;q.vy*=.985;q.life-=.011;
+  ctx.globalAlpha=Math.min(1,Math.max(0,q.life*1.6));ctx.fillStyle=q.c;ctx.beginPath();ctx.arc(q.x,q.y,3.2*d,0,7);ctx.fill()}
+ ctx.globalAlpha=1;
+ if(FW.p.length&&!document.hidden)requestAnimationFrame(frameFw);else{FW.run=false;FW.p=[];ctx.clearRect(0,0,c.width,c.height)}
+}
+$('fw').addEventListener('pointerdown',e=>{const r=$('fw').getBoundingClientRect();boom(e.clientX-r.left,e.clientY-r.top)});
+let fT=[];
+function finale(){
+ const c=$('fw');fT.forEach(clearTimeout);fT=[];
+ for(let i=0;i<10;i++)fT.push(setTimeout(()=>boom(c.clientWidth*(.12+Math.random()*.76),c.clientHeight*(.15+Math.random()*.5)),i*320));
+ if(!FW.star){FW.star=true;addStars(1)}
+}
+$('fBig').addEventListener('click',finale);
+
+/* ---------- Spiel wählen ---------- */
+let game='memory';
+function showGame(g){
+ game=g;stopW(false);
+ for(const b of document.querySelectorAll('[data-game]'))b.setAttribute('aria-pressed',b.dataset.game===g);
+ for(const s of document.querySelectorAll('[data-g]'))s.hidden=s.dataset.g!==g;
+ if(g==='memory'&&!G.cards.length)newGame();
+ if(g==='tippen')renderW();
+ if(g==='raetsel'&&!Q.ans)startQ();
+ if(g==='feuer')sizeFw();
+}
+for(const b of document.querySelectorAll('[data-game]'))b.addEventListener('click',()=>showGame(b.dataset.game));
+let wi=0;
+$('festN').addEventListener('click',()=>{wi=(wi+1)%WISHES.length;$('festW').textContent=WISHES[wi]});
+$('festFw').addEventListener('click',()=>{location.hash='#spiel';setTimeout(()=>{showGame('feuer');finale()},60)});
+
 /* ---------- Atempause ---------- */
 const PH=[['Einatmen',4,1],['Halten',2,1],['Ausatmen',6,.55]];let bT=0,bOn=false;
 function stopBreath(msg){clearTimeout(bT);bOn=false;const el=$('breath');el.style.transitionDuration='1s';el.style.transform='scale(.55)';
@@ -762,6 +945,8 @@ function update(){
   $('spruch').textContent=SPRUECHE[state.dayNo%SPRUECHE.length];
   $('bThought').textContent=THOUGHTS[state.dayNo%THOUGHTS.length];
   fi=state.dayNo%FACTS.length;$('fact').textContent=FACTS[fi];
+  $('festCard').hidden=!isFest(now);$('festT').textContent=now.getMonth()===0?'Willkommen im neuen Jahr':'Heute ist Silvester';
+  wi=state.dayNo%WISHES.length;$('festW').textContent=WISHES[wi];
   R=S.get('rem',{});if(R.date!==today)R={date:today,done:[]};
   sel=dailyAnimal();if(!canSave)disc.today=sel;renderToday();renderAlbum();
   state.slot=-1;state.tod='';
@@ -777,7 +962,7 @@ function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'heute';
  for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;
  for(const a of document.querySelectorAll('.tabs a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- if(v==='spiel'&&!G.cards.length)newGame();
+ if(v==='spiel')showGame(game);else stopW(false);
  if(v!=='pause'&&bOn)stopBreath();
  scrollTo(0,0);
 }
